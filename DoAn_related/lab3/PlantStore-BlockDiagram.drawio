@@ -1,0 +1,37 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36" version="28.2.5">
+  <diagram id="C1" name="Block Diagram – System Context">
+    <mxGraphModel dx="1360" dy="793" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="customer" value="&#xa;&#xa;&#xa;&#xa;&#xa;&#xa;&#xa;&#xa;Khách hàng (Customer)" style="shape=actor" parent="1" vertex="1">
+          <mxGeometry x="360" y="110" width="60" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="admin" value="&#xa;&#xa;&#xa;&#xa;&#xa;&#xa;&#xa;SysAdmin" style="shape=actor" parent="1" vertex="1">
+          <mxGeometry x="360" y="490" width="60" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="plantstore" value="PlantStore Website" style="shape=rectangle;rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;" parent="1" vertex="1">
+          <mxGeometry x="300" y="300" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="emailService" value="Email Service" style="shape=cloud;fillColor=#e1d5e7;" parent="1" vertex="1">
+          <mxGeometry x="590" y="400" width="140" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="paymentService" value="Payment Gateway" style="shape=cloud;fillColor=#ffe6cc;" parent="1" vertex="1">
+          <mxGeometry x="50" y="430" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1" value="Duyệt sản phẩm, đặt hàng, thanh toán, theo dõi đơn" parent="1" source="customer" target="plantstore" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2" value="Quản lý sản phẩm, đơn hàng, tồn kho" parent="1" source="admin" target="plantstore" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel3" value="Gửi email xác nhận / trạng thái" parent="1" source="plantstore" target="emailService" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel4" value="Xử lý thanh toán" parent="1" source="plantstore" target="paymentService" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
