@@ -1,0 +1,123 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36" version="28.2.1">
+  <diagram id="PD0uWfj3zgj6q_lBTfoD" name="Trang-2">
+    <mxGraphModel dx="1600" dy="893" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2-hvPJJjgM2VP35eLEyw-34" value="" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="150" y="40" width="690" height="730" as="geometry" />
+        </mxCell>
+        <mxCell id="2-hvPJJjgM2VP35eLEyw-10" value="&lt;b&gt;BRANCH&lt;/b&gt; (&lt;u&gt;&lt;b&gt;Name&lt;/b&gt;&lt;/u&gt;, AddressNo, Street, District, City, Region, Email, MngCode)" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="320" y="90" width="430" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="2-hvPJJjgM2VP35eLEyw-11" value="&lt;b&gt;BRANCHPHONE&lt;/b&gt; (&lt;u&gt;&lt;b&gt;BraName&lt;/b&gt;, &lt;b style=&quot;&quot;&gt;Phone&lt;/b&gt;&lt;/u&gt;)" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="315" y="150" width="230" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="2-hvPJJjgM2VP35eLEyw-14" value="&lt;b&gt;CUSTOMERPHONE&lt;/b&gt; (&lt;b&gt;&lt;u&gt;CusCode, Phone&lt;/u&gt;&lt;/b&gt;)" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="320" y="430" width="240" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="2-hvPJJjgM2VP35eLEyw-15" value="&lt;b&gt;CUSTOMER&lt;/b&gt; (&lt;b&gt;&lt;u&gt;Code&lt;/u&gt;&lt;/b&gt;, FName, LName, OfficeAddress, HomeAddress, Email, EmpCode)" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="315" y="380" width="490" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="2-hvPJJjgM2VP35eLEyw-16" value="&lt;b&gt;BRANCHFAX&lt;/b&gt; (&lt;b&gt;&lt;u&gt;BraName, Fax&lt;/u&gt;&lt;/b&gt;)" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="320" y="200" width="190" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="2-hvPJJjgM2VP35eLEyw-17" value="&lt;b&gt;EMPLOYEEPHONE&lt;/b&gt; (&lt;b&gt;&lt;u&gt;EmpCode, Phone&lt;/u&gt;&lt;/b&gt;)" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="320" y="320" width="240" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="2-hvPJJjgM2VP35eLEyw-18" value="&lt;b&gt;EMPLOYEE&lt;/b&gt; (&lt;b&gt;&lt;u&gt;Code&lt;/u&gt;&lt;/b&gt;, FName, LName, AddressNo, Street, District, City, DOB, Email, BraName)" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="320" y="260" width="520" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="2-hvPJJjgM2VP35eLEyw-19" value="&lt;b&gt;ACCOUNT&lt;/b&gt; (&lt;b&gt;&lt;u&gt;Number&lt;/u&gt;&lt;/b&gt;, CusCode)" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="315" y="490" width="200" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="2-hvPJJjgM2VP35eLEyw-20" value="&lt;b&gt;CHECKINGACCOUNT&lt;/b&gt; (&lt;b&gt;&lt;u&gt;AccNumber&lt;/u&gt;&lt;/b&gt;, Balance, OpenedDate)" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="315" y="620" width="350" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="2-hvPJJjgM2VP35eLEyw-21" value="&lt;b&gt;SAVINGACCOUNT&lt;/b&gt; (&lt;b&gt;&lt;u&gt;AccNumber&lt;/u&gt;&lt;/b&gt;, Balance, InterestRate, OpenedDate)" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="320" y="554.5" width="400" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="2-hvPJJjgM2VP35eLEyw-22" value="&lt;b&gt;LOAN&lt;/b&gt; (&lt;b&gt;&lt;u&gt;AccNumber&lt;/u&gt;&lt;/b&gt;, BalanceDue, InterestRate, TakenDate)" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="320" y="680" width="340" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="2-hvPJJjgM2VP35eLEyw-24" value="" style="endArrow=none;html=1;rounded=0;entryX=0.646;entryY=-0.017;entryDx=0;entryDy=0;entryPerimeter=0;startArrow=classic;startFill=1;endFill=0;" edge="1" parent="1" target="2-hvPJJjgM2VP35eLEyw-11">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="400" y="119" as="sourcePoint" />
+            <mxPoint x="570" y="90" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="400" y="130" />
+              <mxPoint x="464" y="130" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2-hvPJJjgM2VP35eLEyw-26" value="" style="endArrow=classic;html=1;rounded=0;entryX=0.168;entryY=1.038;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" target="2-hvPJJjgM2VP35eLEyw-10">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="440" y="200" as="sourcePoint" />
+            <mxPoint x="590" y="240" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="440" y="190" />
+              <mxPoint x="290" y="190" />
+              <mxPoint x="290" y="140" />
+              <mxPoint x="392" y="140" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2-hvPJJjgM2VP35eLEyw-27" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.669;exitY=0.038;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.191;entryY=1.026;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="2-hvPJJjgM2VP35eLEyw-17" target="2-hvPJJjgM2VP35eLEyw-18">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="540" y="380" as="sourcePoint" />
+            <mxPoint x="590" y="330" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="481" y="310" />
+              <mxPoint x="420" y="310" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2-hvPJJjgM2VP35eLEyw-28" value="" style="endArrow=classic;html=1;rounded=0;entryX=0.216;entryY=0.934;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" target="2-hvPJJjgM2VP35eLEyw-15">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="490" y="430" as="sourcePoint" />
+            <mxPoint x="590" y="330" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="490" y="420" />
+              <mxPoint x="421" y="420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2-hvPJJjgM2VP35eLEyw-29" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.398;exitY=0.083;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.476;entryY=1.13;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="2-hvPJJjgM2VP35eLEyw-21" target="2-hvPJJjgM2VP35eLEyw-19">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="540" y="540" as="sourcePoint" />
+            <mxPoint x="590" y="490" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="480" y="540" />
+              <mxPoint x="410" y="540" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2-hvPJJjgM2VP35eLEyw-30" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.501;exitY=-0.008;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.476;entryY=0.003;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="2-hvPJJjgM2VP35eLEyw-20" target="2-hvPJJjgM2VP35eLEyw-19">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="540" y="540" as="sourcePoint" />
+            <mxPoint x="590" y="490" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="600" y="620" />
+              <mxPoint x="760" y="620" />
+              <mxPoint x="760" y="490" />
+              <mxPoint x="760" y="470" />
+              <mxPoint x="410" y="470" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2-hvPJJjgM2VP35eLEyw-32" value="" style="endArrow=classic;html=1;rounded=0;entryX=0.421;entryY=1.015;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" target="2-hvPJJjgM2VP35eLEyw-19">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="480" y="679" as="sourcePoint" />
+            <mxPoint x="590" y="490" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="480" y="670" />
+              <mxPoint x="250" y="670" />
+              <mxPoint x="250" y="540" />
+              <mxPoint x="400" y="540" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
