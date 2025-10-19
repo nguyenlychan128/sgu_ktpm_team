@@ -1,0 +1,27 @@
+version: "3"
+services:
+  backend:
+    build: ./Plant_BE
+    container_name: plant_backend
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./Plant_BE/.env
+    networks:
+      - plant-network
+
+  frontend:
+    build: ./Plant_FE
+    container_name: plant_frontend
+    ports:
+      - "8081:80"
+    environment:
+      - VITE_API_URL=http://backend:3000/api
+    depends_on:
+      - backend
+    networks:
+      - plant-network
+
+networks:
+  plant-network:
+    driver: bridge
