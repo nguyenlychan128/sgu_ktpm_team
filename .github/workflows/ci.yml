@@ -2,9 +2,9 @@ name: CI/CD Pipeline
 
 on:
   push:
-    branches: [ main, develop ]
+    branches: [ main, develop, Buu ]
   pull_request:
-    branches: [ main, develop ]
+    branches: [ main, develop, Buu ]
   workflow_dispatch:  # Cho phép chạy thủ công từ GitHub UI
 
 jobs:
