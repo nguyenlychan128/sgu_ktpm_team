@@ -31,7 +31,15 @@ jobs:
         run: npm ci
       
       - name: Check if index.js exists
+<<<<<<< HEAD
         run: test -f index.js || (echo "Error: index.js not found" && exit 1)
+=======
+        run: |
+          if [ ! -f index.js ]; then
+            echo "Error: index.js not found"
+            exit 1
+          fi
+>>>>>>> 23ecaa4 (Fix YAML syntax error in GitHub Actions workflow)
       
       - name: Verify dependencies
         run: npm list --depth=0
