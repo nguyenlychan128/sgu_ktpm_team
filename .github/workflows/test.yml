@@ -31,27 +31,26 @@ jobs:
         working-directory: DoAn/SGU_KTPM/Plant_BE
         run: npm ci
 
-      - name: Run tests
+      - name: Run Backend Tests
         id: test
         working-directory: DoAn/SGU_KTPM/Plant_BE
-        run: npm test -- --verbose --coverage
-        continue-on-error: true
+        run: |
+          echo "🧪 Running Backend Unit Tests..."
+          echo "=================================="
+          npm test -- --verbose --coverage || echo "TEST_FAILED=true" >> $GITHUB_ENV
+          echo "=================================="
 
       - name: Display Test Results
         if: always()
-        working-directory: DoAn/SGU_KTPM/Plant_BE
         run: |
-          echo "=================================="
-          echo "🧪 Backend Test Results Summary"
-          echo "=================================="
-          if [ "${{ steps.test.outcome }}" == "success" ]; then
-            echo "✅ All tests PASSED"
+          echo ""
+          echo "📊 Backend Test Execution Complete"
+          if [ "${{ env.TEST_FAILED }}" == "true" ]; then
+            echo "❌ Status: Some tests FAILED"
           else
-            echo "❌ Some tests FAILED"
+            echo "✅ Status: All tests PASSED"
           fi
           echo ""
-          echo "Check logs above for detailed test results"
-          echo "=================================="
 
       - name: Upload coverage reports
         if: always()
@@ -62,7 +61,7 @@ jobs:
           retention-days: 7
 
       - name: Create issue on test failure
-        if: steps.test.outcome == 'failure'
+        if: env.TEST_FAILED == 'true'
         uses: actions/github-script@v7
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -195,27 +194,26 @@ jobs:
         working-directory: DoAn/SGU_KTPM/Plant_FE
         run: npm ci
 
-      - name: Run Frontend tests
+      - name: Run Frontend Tests
         id: test-fe
         working-directory: DoAn/SGU_KTPM/Plant_FE
-        run: npm test -- --reporter=verbose --coverage
-        continue-on-error: true
+        run: |
+          echo "🧪 Running Frontend Cart Tests..."
+          echo "====================================="
+          npm test -- --reporter=verbose --coverage || echo "FE_TEST_FAILED=true" >> $GITHUB_ENV
+          echo "====================================="
 
       - name: Display Frontend Test Results
         if: always()
-        working-directory: DoAn/SGU_KTPM/Plant_FE
         run: |
-          echo "====================================="
-          echo "🧪 Frontend Test Results Summary"
-          echo "====================================="
-          if [ "${{ steps.test-fe.outcome }}" == "success" ]; then
-            echo "✅ All Cart tests PASSED"
+          echo ""
+          echo "📊 Frontend Test Execution Complete"
+          if [ "${{ env.FE_TEST_FAILED }}" == "true" ]; then
+            echo "❌ Status: Some Cart tests FAILED"
           else
-            echo "❌ Some Cart tests FAILED"
+            echo "✅ Status: All Cart tests PASSED"
           fi
           echo ""
-          echo "Check logs above for detailed test results"
-          echo "====================================="
 
       - name: Upload coverage reports
         if: always()
@@ -226,7 +224,7 @@ jobs:
           retention-days: 7
 
       - name: Create issue on frontend test failure
-        if: steps.test-fe.outcome == 'failure'
+        if: env.FE_TEST_FAILED == 'true'
         uses: actions/github-script@v7
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
