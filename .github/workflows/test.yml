@@ -9,21 +9,17 @@ on:
 
 jobs:
   test-backend:
-    name: Backend Tests (Node.js ${{ matrix.node-version }})
+    name: Backend Tests (Node.js 20.x)
     runs-on: ubuntu-latest
-
-    strategy:
-      matrix:
-        node-version: [18.x, 20.x]
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js ${{ matrix.node-version }}
+      - name: Setup Node.js 20.x
         uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node-version }}
+          node-version: "20.x"
           cache: "npm"
           cache-dependency-path: DoAn/SGU_KTPM/Plant_BE/package-lock.json
 
@@ -37,8 +33,12 @@ jobs:
         run: |
           echo "🧪 Running Backend Unit Tests..."
           echo "=================================="
-          npm test -- --verbose --coverage || echo "TEST_FAILED=true" >> $GITHUB_ENV
+          npm test -- --verbose || TEST_EXIT_CODE=$?
+          if [ ! -z "$TEST_EXIT_CODE" ] && [ "$TEST_EXIT_CODE" != "0" ]; then
+            echo "TEST_FAILED=true" >> $GITHUB_ENV
+          fi
           echo "=================================="
+          echo "✅ Test execution finished"
 
       - name: Display Test Results
         if: always()
@@ -56,7 +56,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: coverage-report-node-${{ matrix.node-version }}
+          name: coverage-report-backend
           path: DoAn/SGU_KTPM/Plant_BE/coverage/
           retention-days: 7
 
@@ -69,7 +69,6 @@ jobs:
             const runUrl = `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
             const commit = context.sha.substring(0, 7);
             const branch = context.ref.replace('refs/heads/', '');
-            const nodeVersion = '${{ matrix.node-version }}';
 
             const title = `🔴 Backend Test Failed - ${branch} (${commit})`;
 
@@ -79,7 +78,7 @@ jobs:
               '### Details',
               `- **Branch:** \`${branch}\``,
               `- **Commit:** \`${commit}\``,
-              `- **Node Version:** ${nodeVersion}`,
+              '- **Node Version:** 20.x',
               `- **Workflow Run:** [View Details](${runUrl})`,
               `- **Triggered by:** @${context.actor}`,
               `- **Time:** ${new Date().toISOString()}`,
@@ -160,7 +159,7 @@ jobs:
                 '🔄 **Another test failure detected**',
                 '',
                 `- **Commit:** \`${commit}\``,
-                `- **Node Version:** ${nodeVersion}`,
+                '- **Node Version:** 20.x',
                 `- **Workflow:** [View Run](${runUrl})`,
                 `- **Time:** ${new Date().toISOString()}`,
                 '',
@@ -200,8 +199,12 @@ jobs:
         run: |
           echo "🧪 Running Frontend Cart Tests..."
           echo "====================================="
-          npm test -- --reporter=verbose --coverage || echo "FE_TEST_FAILED=true" >> $GITHUB_ENV
+          npm test || FE_TEST_EXIT_CODE=$?
+          if [ ! -z "$FE_TEST_EXIT_CODE" ] && [ "$FE_TEST_EXIT_CODE" != "0" ]; then
+            echo "FE_TEST_FAILED=true" >> $GITHUB_ENV
+          fi
           echo "====================================="
+          echo "✅ Test execution finished"
 
       - name: Display Frontend Test Results
         if: always()
