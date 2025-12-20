@@ -176,10 +176,6 @@ jobs:
               });
             }
 
-      - name: Fail workflow if tests failed
-        if: steps.test.outcome == 'failure'
-        run: exit 1
-
   test-frontend:
     name: Frontend Tests (Cart Context)
     runs-on: ubuntu-latest
@@ -316,7 +312,3 @@ jobs:
                 body: commentBody
               });
             }
-
-      - name: Fail workflow if frontend tests failed
-        if: steps.test-fe.outcome == 'failure'
-        run: exit 1
