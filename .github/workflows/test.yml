@@ -55,6 +55,7 @@ jobs:
           const runUrl = `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
           const commit = context.sha.substring(0, 7);
           const branch = context.ref.replace('refs/heads/', '');
+          const nodeVersion = '${{ matrix.node-version }}';
           
           // Create issue title
           const title = `🔴 Backend Test Failed - ${branch} (${commit})`;
@@ -65,7 +66,7 @@ jobs:
 ### Details
 - **Branch:** \`${branch}\`
 - **Commit:** \`${commit}\`
-- **Node Version:** ${{ matrix.node-version }}
+- **Node Version:** ${nodeVersion}
 - **Workflow Run:** [View Details](${runUrl})
 - **Triggered by:** @${context.actor}
 - **Time:** ${new Date().toISOString()}
@@ -150,7 +151,7 @@ cc: @${context.actor}`
               body: `🔄 **Another test failure detected**
 
 - **Commit:** \`${commit}\`
-- **Node Version:** ${{ matrix.node-version }}
+- **Node Version:** ${nodeVersion}
 - **Workflow:** [View Run](${runUrl})
 - **Time:** ${new Date().toISOString()}
 
