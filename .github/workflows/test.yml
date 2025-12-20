@@ -1,0 +1,288 @@
+name: Unit Tests CI
+
+on:
+  push:
+    branches: [ main, develop, Tuan ]
+  pull_request:
+    branches: [ main, develop ]
+  workflow_dispatch:
+
+jobs:
+  test-backend:
+    name: Backend Tests (Node.js ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        node-version: [18.x, 20.x]
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      
+    - name: Setup Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ matrix.node-version }}
+        cache: 'npm'
+        cache-dependency-path: DoAn/SGU_KTPM/Plant_BE/package-lock.json
+        
+    - name: Install dependencies
+      working-directory: DoAn/SGU_KTPM/Plant_BE
+      run: npm ci
+      
+    - name: Run tests
+      id: test
+      working-directory: DoAn/SGU_KTPM/Plant_BE
+      run: npm test
+      continue-on-error: true
+      
+    - name: Upload coverage reports
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: coverage-report-node-${{ matrix.node-version }}
+        path: DoAn/SGU_KTPM/Plant_BE/coverage/
+        retention-days: 7
+        
+    - name: Create issue on test failure
+      if: steps.test.outcome == 'failure'
+      uses: actions/github-script@v7
+      with:
+        github-token: ${{ secrets.GITHUB_TOKEN }}
+        script: |
+          const fs = require('fs');
+          const path = require('path');
+          
+          // Get workflow information
+          const runUrl = `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+          const commit = context.sha.substring(0, 7);
+          const branch = context.ref.replace('refs/heads/', '');
+          
+          // Create issue title
+          const title = `🔴 Unit Test Failed - ${branch} (${commit})`;
+          
+          // Create issue body
+          const body = `## Unit Test Failure Report
+          
+          ### Details
+          - **Branch:** \`${branch}\`
+          - **Commit:** \`${commit}\`
+          - **Node Version:** ${{ matrix.node-version }}
+          - **Workflow Run:** [View Details](${runUrl})
+          - **Triggered by:** @${context.actor}
+          - **Time:** ${new Date().toISOString()}
+          
+          ### Test Summary
+          One or more unit tests have failed in the Plant_BE project.
+          
+          ### Failed Test Categories
+          Please check the following test suites:
+          - Authentication Tests (auth.test.js)
+          - Order Management Tests (order.test.js)
+          - Product/Cart Tests (product.test.js)
+          - Product Search Tests (search.test.js)
+          
+          ### Action Required
+          1. Review the [workflow logs](${runUrl}) for detailed error messages
+          2. Fix the failing tests locally
+          3. Verify all tests pass before pushing
+          4. Close this issue once resolved
+          
+          ### How to Run Tests Locally
+          \`\`\`bash
+          cd DoAn/SGU_KTPM/Plant_BE
+          npm install
+          npm test
+          \`\`\`
+          
+          ### Labels
+          This issue has been automatically created by GitHub Actions.
+          `;
+          
+          // Search for existing open issues with similar title
+          const issues = await github.rest.issues.listForRepo({
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            state: 'open',
+            labels: 'automated-test-failure',
+            per_page: 100
+          });
+          
+          // Check if there's already an issue for this commit
+          const existingIssue = issues.data.find(issue => 
+            issue.title.includes(commit) && issue.title.includes('Unit Test Failed')
+          );
+          
+          if (!existingIssue) {
+            // Create new issue
+            const newIssue = await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: title,
+              body: body,
+              labels: ['bug', 'automated-test-failure', 'ci/cd', 'needs-investigation'],
+              assignees: [context.actor]
+            });
+            
+            console.log(`Created issue #${newIssue.data.number}`);
+            
+            // Add comment with additional context
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: newIssue.data.number,
+              body: `### 🔍 Quick Debug Tips
+              
+              1. Check if all dependencies are properly installed
+              2. Verify environment variables are set correctly
+              3. Ensure database connections are properly mocked
+              4. Review recent code changes that might affect tests
+              5. Run tests locally with: \`npm test -- --verbose\`
+              
+              cc: @${context.actor}`
+            });
+          } else {
+            console.log(`Issue already exists: #${existingIssue.number}`);
+            
+            // Add comment to existing issue
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: existingIssue.number,
+              body: `🔄 **Another test failure detected**
+              
+              - **Commit:** \`${commit}\`
+              - **Node Version:** ${{ matrix.node-version }}
+              - **Workflow:** [View Run](${runUrl})
+              - **Time:** ${new Date().toISOString()}
+              
+              The issue persists. Please review and fix.`
+            });
+          }
+          
+    - name: Fail workflow if tests failed
+      if: steps.test.outcome == 'failure'
+      run: exit 1
+
+  test-frontend:
+    name: Frontend Tests (Cart Context)
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20.x'
+        cache: 'npm'
+        cache-dependency-path: DoAn/SGU_KTPM/Plant_FE/package-lock.json
+        
+    - name: Install dependencies
+      working-directory: DoAn/SGU_KTPM/Plant_FE
+      run: npm ci
+      
+    - name: Run Frontend tests
+      id: test-fe
+      working-directory: DoAn/SGU_KTPM/Plant_FE
+      run: npm test
+      continue-on-error: true
+      
+    - name: Upload coverage reports
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: coverage-report-frontend
+        path: DoAn/SGU_KTPM/Plant_FE/coverage/
+        retention-days: 7
+        
+    - name: Create issue on frontend test failure
+      if: steps.test-fe.outcome == 'failure'
+      uses: actions/github-script@v7
+      with:
+        github-token: ${{ secrets.GITHUB_TOKEN }}
+        script: |
+          const runUrl = `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+          const commit = context.sha.substring(0, 7);
+          const branch = context.ref.replace('refs/heads/', '');
+          
+          const title = `🔴 Frontend Cart Test Failed - ${branch} (${commit})`;
+          
+          const body = `## Frontend Test Failure Report
+          
+          ### Details
+          - **Branch:** \`${branch}\`
+          - **Commit:** \`${commit}\`
+          - **Test Type:** Frontend (CartContext)
+          - **Workflow Run:** [View Details](${runUrl})
+          - **Triggered by:** @${context.actor}
+          - **Time:** ${new Date().toISOString()}
+          
+          ### Test Summary
+          Frontend Cart Context tests have failed in the Plant_FE project.
+          
+          ### Failed Test File
+          - \`src/__tests__/CartContext.test.jsx\` - Shopping Cart functionality
+          
+          ### Test Categories
+          - addToCart - Thêm sản phẩm vào giỏ hàng
+          - removeFromCart - Xóa sản phẩm khỏi giỏ hàng
+          - increaseQty - Tăng số lượng sản phẩm
+          - decreaseQty - Giảm số lượng sản phẩm
+          - clearCart - Xóa toàn bộ giỏ hàng
+          - localStorage persistence - Lưu trữ giỏ hàng
+          
+          ### Action Required
+          1. Review the [workflow logs](${runUrl}) for detailed error messages
+          2. Fix the failing tests locally
+          3. Verify all tests pass before pushing
+          4. Close this issue once resolved
+          
+          ### How to Run Tests Locally
+          \`\`\`bash
+          cd DoAn/SGU_KTPM/Plant_FE
+          npm install
+          npm test
+          \`\`\`
+          
+          ### Labels
+          This issue has been automatically created by GitHub Actions.
+          `;
+          
+          const issues = await github.rest.issues.listForRepo({
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            state: 'open',
+            labels: 'automated-test-failure',
+            per_page: 100
+          });
+          
+          const existingIssue = issues.data.find(issue => 
+            issue.title.includes(commit) && issue.title.includes('Frontend Cart Test Failed')
+          );
+          
+          if (!existingIssue) {
+            const newIssue = await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: title,
+              body: body,
+              labels: ['bug', 'automated-test-failure', 'frontend', 'cart'],
+              assignees: [context.actor]
+            });
+            
+            console.log(`Created frontend test issue #${newIssue.data.number}`);
+          } else {
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: existingIssue.number,
+              body: `🔄 **Frontend test failure still detected** - [View Run](${runUrl})`
+            });
+          }
+          
+    - name: Fail workflow if frontend tests failed
+      if: steps.test-fe.outcome == 'failure'
+      run: exit 1

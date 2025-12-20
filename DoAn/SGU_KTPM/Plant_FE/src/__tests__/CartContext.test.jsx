@@ -1,0 +1,238 @@
+// Frontend Cart Tests - Testing CartContext functionality
+// Note: Đây là FRONTEND test, chạy với Jest + React Testing Library
+
+import { renderHook, act } from '@testing-library/react';
+import { CartProvider, useCart } from '../contexts/CartContext';
+
+// Mock localStorage
+const localStorageMock = (() => {
+  let store = {};
+  return {
+    getItem: (key) => store[key] || null,
+    setItem: (key, value) => { store[key] = value.toString(); },
+    removeItem: (key) => { delete store[key]; },
+    clear: () => { store = {}; }
+  };
+})();
+
+global.localStorage = localStorageMock;
+
+describe('Cart Context Tests (Frontend Giỏ hàng)', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  describe('addToCart - Thêm sản phẩm vào giỏ hàng', () => {
+    it('should add a new product to cart successfully', () => {
+      const wrapper = ({ children }) => <CartProvider>{children}</CartProvider>;
+      const { result } = renderHook(() => useCart(), { wrapper });
+
+      const mockProduct = {
+        id: 1,
+        name: 'Cây Sen Đá',
+        price: 150000,
+        image: 'sen-da.jpg'
+      };
+
+      act(() => {
+        result.current.addToCart(mockProduct, 2);
+      });
+
+      expect(result.current.cart).toHaveLength(1);
+      expect(result.current.cart[0]).toMatchObject({
+        id: 1,
+        name: 'Cây Sen Đá',
+        quantity: 2
+      });
+
+      // Verify localStorage was updated
+      const savedCart = JSON.parse(localStorage.getItem('cart'));
+      expect(savedCart).toHaveLength(1);
+      expect(savedCart[0].quantity).toBe(2);
+    });
+
+    it('should increase quantity when adding existing product', () => {
+      const wrapper = ({ children }) => <CartProvider>{children}</CartProvider>;
+      const { result } = renderHook(() => useCart(), { wrapper });
+
+      const mockProduct = {
+        id: 1,
+        name: 'Cây Sen Đá',
+        price: 150000,
+        image: 'sen-da.jpg'
+      };
+
+      // Add product first time
+      act(() => {
+        result.current.addToCart(mockProduct, 2);
+      });
+
+      // Add same product again
+      act(() => {
+        result.current.addToCart(mockProduct, 1);
+      });
+
+      // Should have only 1 item but quantity increased
+      expect(result.current.cart).toHaveLength(1);
+      expect(result.current.cart[0].quantity).toBe(3); // 2 + 1
+    });
+  });
+
+  describe('removeFromCart - Xóa sản phẩm khỏi giỏ hàng', () => {
+    it('should remove product from cart successfully', () => {
+      const wrapper = ({ children }) => <CartProvider>{children}</CartProvider>;
+      const { result } = renderHook(() => useCart(), { wrapper });
+
+      const mockProduct1 = { id: 1, name: 'Product 1', price: 100000 };
+      const mockProduct2 = { id: 2, name: 'Product 2', price: 200000 };
+
+      // Add two products
+      act(() => {
+        result.current.addToCart(mockProduct1, 1);
+        result.current.addToCart(mockProduct2, 1);
+      });
+
+      expect(result.current.cart).toHaveLength(2);
+
+      // Remove first product
+      act(() => {
+        result.current.removeFromCart(1);
+      });
+
+      expect(result.current.cart).toHaveLength(1);
+      expect(result.current.cart[0].id).toBe(2);
+      
+      // Verify localStorage was updated
+      const savedCart = JSON.parse(localStorage.getItem('cart'));
+      expect(savedCart).toHaveLength(1);
+    });
+  });
+
+  describe('increaseQty - Tăng số lượng sản phẩm', () => {
+    it('should increase product quantity', () => {
+      const wrapper = ({ children }) => <CartProvider>{children}</CartProvider>;
+      const { result } = renderHook(() => useCart(), { wrapper });
+
+      const mockProduct = { id: 1, name: 'Product 1', price: 100000 };
+
+      act(() => {
+        result.current.addToCart(mockProduct, 1);
+      });
+
+      expect(result.current.cart[0].quantity).toBe(1);
+
+      act(() => {
+        result.current.increaseQty(1);
+      });
+
+      expect(result.current.cart[0].quantity).toBe(2);
+    });
+  });
+
+  describe('decreaseQty - Giảm số lượng sản phẩm', () => {
+    it('should decrease product quantity', () => {
+      const wrapper = ({ children }) => <CartProvider>{children}</CartProvider>;
+      const { result } = renderHook(() => useCart(), { wrapper });
+
+      const mockProduct = { id: 1, name: 'Product 1', price: 100000 };
+
+      act(() => {
+        result.current.addToCart(mockProduct, 3);
+      });
+
+      expect(result.current.cart[0].quantity).toBe(3);
+
+      act(() => {
+        result.current.decreaseQty(1);
+      });
+
+      expect(result.current.cart[0].quantity).toBe(2);
+    });
+
+    it('should remove product when quantity becomes 0', () => {
+      const wrapper = ({ children }) => <CartProvider>{children}</CartProvider>;
+      const { result } = renderHook(() => useCart(), { wrapper });
+
+      const mockProduct = { id: 1, name: 'Product 1', price: 100000 };
+
+      act(() => {
+        result.current.addToCart(mockProduct, 1);
+      });
+
+      expect(result.current.cart).toHaveLength(1);
+
+      // Decrease to 0 should remove product
+      act(() => {
+        result.current.decreaseQty(1);
+      });
+
+      expect(result.current.cart).toHaveLength(0);
+    });
+  });
+
+  describe('clearCart - Xóa toàn bộ giỏ hàng', () => {
+    it('should clear all items from cart', () => {
+      const wrapper = ({ children }) => <CartProvider>{children}</CartProvider>;
+      const { result } = renderHook(() => useCart(), { wrapper });
+
+      const mockProduct1 = { id: 1, name: 'Product 1', price: 100000 };
+      const mockProduct2 = { id: 2, name: 'Product 2', price: 200000 };
+
+      act(() => {
+        result.current.addToCart(mockProduct1, 2);
+        result.current.addToCart(mockProduct2, 1);
+      });
+
+      expect(result.current.cart).toHaveLength(2);
+
+      act(() => {
+        result.current.clearCart();
+      });
+
+      expect(result.current.cart).toHaveLength(0);
+      
+      // Verify localStorage was cleared
+      const savedCart = localStorage.getItem('cart');
+      expect(savedCart).toBeNull();
+    });
+  });
+
+  describe('localStorage persistence - Lưu trữ giỏ hàng', () => {
+    it('should persist cart to localStorage when adding items', () => {
+      const wrapper = ({ children }) => <CartProvider>{children}</CartProvider>;
+      const { result } = renderHook(() => useCart(), { wrapper });
+
+      const mockProduct = { id: 1, name: 'Product 1', price: 100000 };
+
+      act(() => {
+        result.current.addToCart(mockProduct, 2);
+      });
+
+      const savedCart = JSON.parse(localStorage.getItem('cart'));
+      expect(savedCart).toBeDefined();
+      expect(savedCart).toHaveLength(1);
+      expect(savedCart[0]).toMatchObject({
+        id: 1,
+        name: 'Product 1',
+        quantity: 2
+      });
+    });
+
+    it('should load cart from localStorage on initialization', () => {
+      // Pre-populate localStorage
+      const initialCart = [
+        { id: 1, name: 'Product 1', price: 100000, quantity: 2 },
+        { id: 2, name: 'Product 2', price: 200000, quantity: 1 }
+      ];
+      localStorage.setItem('cart', JSON.stringify(initialCart));
+
+      const wrapper = ({ children }) => <CartProvider>{children}</CartProvider>;
+      const { result } = renderHook(() => useCart(), { wrapper });
+
+      // Should load from localStorage
+      expect(result.current.cart).toHaveLength(2);
+      expect(result.current.cart[0].quantity).toBe(2);
+      expect(result.current.cart[1].quantity).toBe(1);
+    });
+  });
+});
