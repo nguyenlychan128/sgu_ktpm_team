@@ -51,18 +51,15 @@ jobs:
       with:
         github-token: ${{ secrets.GITHUB_TOKEN }}
         script: |
-          // Get workflow information
           const runUrl = `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
           const commit = context.sha.substring(0, 7);
           const branch = context.ref.replace('refs/heads/', '');
           const nodeVersion = '${{ matrix.node-version }}';
           
-          // Create issue title
           const title = `🔴 Backend Test Failed - ${branch} (${commit})`;
           
-          // Create issue body
           const body = `## Backend Test Failure Report
-          
+
 ### Details
 - **Branch:** \`${branch}\`
 - **Commit:** \`${commit}\`
@@ -98,7 +95,6 @@ npm test
 This issue has been automatically created by GitHub Actions.
 `;
           
-          // Search for existing open issues with similar title
           const issues = await github.rest.issues.listForRepo({
             owner: context.repo.owner,
             repo: context.repo.repo,
@@ -107,13 +103,11 @@ This issue has been automatically created by GitHub Actions.
             per_page: 100
           });
           
-          // Check if there's already an issue for this commit
           const existingIssue = issues.data.find(issue => 
             issue.title.includes(commit) && issue.title.includes('Backend Test Failed')
           );
           
           if (!existingIssue) {
-            // Create new issue
             const newIssue = await github.rest.issues.create({
               owner: context.repo.owner,
               repo: context.repo.repo,
@@ -125,7 +119,6 @@ This issue has been automatically created by GitHub Actions.
             
             console.log(`Created issue #${newIssue.data.number}`);
             
-            // Add comment with additional context
             await github.rest.issues.createComment({
               owner: context.repo.owner,
               repo: context.repo.repo,
@@ -143,7 +136,6 @@ cc: @${context.actor}`
           } else {
             console.log(`Issue already exists: #${existingIssue.number}`);
             
-            // Add comment to existing issue
             await github.rest.issues.createComment({
               owner: context.repo.owner,
               repo: context.repo.repo,
