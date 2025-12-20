@@ -56,6 +56,7 @@ act push -W .github/workflows/test.yml
 **Nguyên nhân**: Thiếu permissions
 
 **Giải pháp**:
+
 1. Vào **Settings** > **Actions** > **General**
 2. Chọn **Read and write permissions**
 3. Click **Save**
@@ -66,6 +67,7 @@ act push -W .github/workflows/test.yml
 **Nguyên nhân**: Thiếu hoặc conflict trong `package-lock.json`
 
 **Giải pháp**:
+
 ```bash
 cd DoAn/SGU_KTPM/Plant_BE
 rm -rf node_modules package-lock.json
@@ -78,6 +80,7 @@ git push
 ## 📞 Support
 
 Nếu vẫn gặp vấn đề, check:
+
 1. Logs trong Actions tab
 2. GitHub Issues đã tạo
 3. File TESTING_README.md
@@ -85,5 +88,6 @@ Nếu vẫn gặp vấn đề, check:
 ---
 
 **Note**: GitHub Actions free tier cho phép:
+
 - 2,000 minutes/month cho private repos
 - Unlimited cho public repos

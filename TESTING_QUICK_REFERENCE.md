@@ -6,12 +6,12 @@ Dự án đã được thiết lập với **unit tests hoàn chỉnh** và **Gi
 
 ### ✅ 4 Chức năng đã test (8+ test cases)
 
-| # | Chức năng | File | Tests |
-|---|-----------|------|-------|
-| 1 | 🔐 Phân quyền | `auth.test.js` | Login success/fail |
-| 2 | 📦 Đơn hàng | `order.test.js` | Create & list orders |
-| 3 | 🛍️ Sản phẩm | `product.test.js` | Get products for cart |
-| 4 | 🔍 Tìm kiếm | `search.test.js` | Search & filter |
+| #   | Chức năng     | File              | Tests                 |
+| --- | ------------- | ----------------- | --------------------- |
+| 1   | 🔐 Phân quyền | `auth.test.js`    | Login success/fail    |
+| 2   | 📦 Đơn hàng   | `order.test.js`   | Create & list orders  |
+| 3   | 🛍️ Sản phẩm   | `product.test.js` | Get products for cart |
+| 4   | 🔍 Tìm kiếm   | `search.test.js`  | Search & filter       |
 
 ### 🤖 GitHub Actions Features
 

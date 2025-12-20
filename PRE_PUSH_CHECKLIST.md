@@ -3,39 +3,47 @@
 ## 📋 Trước khi push lên GitHub, hãy kiểm tra:
 
 ### 1. Dependencies ✅
+
 ```bash
 cd DoAn/SGU_KTPM/Plant_BE
 npm install
 ```
+
 - [ ] Tất cả dependencies đã được cài đặt
 - [ ] Không có lỗi khi install
 
 ### 2. Run Tests Locally ✅
+
 ```bash
 npm test
 ```
+
 - [ ] Tất cả 8+ tests đều PASS ✅
 - [ ] Không có warnings quan trọng
 - [ ] Coverage report được tạo trong `coverage/`
 
 ### 3. Verify Test Files ✅
+
 - [ ] `__tests__/auth.test.js` - 2 test cases
-- [ ] `__tests__/order.test.js` - 2 test cases  
+- [ ] `__tests__/order.test.js` - 2 test cases
 - [ ] `__tests__/product.test.js` - 2+ test cases
 - [ ] `__tests__/search.test.js` - 2 test cases
 - [ ] `__tests__/helpers/testHelper.js` - Helper functions
 
 ### 4. Configuration Files ✅
+
 - [ ] `package.json` - Updated với test scripts
 - [ ] `jest.config.js` - Jest configuration
 - [ ] `.gitignore` - Includes coverage/
 
 ### 5. GitHub Actions ✅
+
 - [ ] `.github/workflows/test.yml` - Workflow file tồn tại
 - [ ] Workflow syntax đúng (YAML valid)
 - [ ] Permissions được set (sẽ config trên GitHub)
 
 ### 6. Documentation ✅
+
 - [ ] `TESTING_README.md` - Complete guide
 - [ ] `QUICKSTART.md` - Quick start
 - [ ] `UNIT_TEST_SUMMARY.md` - Project summary
@@ -43,20 +51,25 @@ npm test
 - [ ] `TESTING_QUICK_REFERENCE.md` - Quick reference
 
 ### 7. Git Status ✅
+
 ```bash
 git status
 git add .
 git commit -m "Add unit tests and GitHub Actions CI/CD"
 ```
+
 - [ ] All new files added
 - [ ] Meaningful commit message
 - [ ] No sensitive data (tokens, passwords)
 
 ### 8. Push & Verify ✅
+
 ```bash
 git push origin Tuan
 ```
+
 Then on GitHub:
+
 - [ ] Go to **Actions** tab
 - [ ] Workflow "Unit Tests CI" is running
 - [ ] Check workflow logs
@@ -99,6 +112,7 @@ Time:        X.XXXs
 ## 🚨 Common Issues & Fixes
 
 ### Issue: `npm test` fails with "Cannot find module"
+
 ```bash
 rm -rf node_modules package-lock.json
 npm install
@@ -106,18 +120,23 @@ npm test
 ```
 
 ### Issue: Tests timeout
+
 Update `jest.config.js`:
+
 ```javascript
-testTimeout: 30000
+testTimeout: 30000;
 ```
 
 ### Issue: GitHub Actions fail with permission error
+
 1. Go to: **Settings** → **Actions** → **General**
 2. Set: **Read and write permissions** ✅
 3. Re-run workflow
 
 ### Issue: Coverage folder too large
+
 Already in `.gitignore`:
+
 ```
 coverage/
 *.lcov

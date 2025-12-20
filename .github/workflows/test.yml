@@ -58,42 +58,43 @@ jobs:
           
           const title = `🔴 Backend Test Failed - ${branch} (${commit})`;
           
-          const body = `## Backend Test Failure Report
-
-### Details
-- **Branch:** \`${branch}\`
-- **Commit:** \`${commit}\`
-- **Node Version:** ${nodeVersion}
-- **Workflow Run:** [View Details](${runUrl})
-- **Triggered by:** @${context.actor}
-- **Time:** ${new Date().toISOString()}
-
-### Test Summary
-One or more unit tests have failed in the Plant_BE project.
-
-### Failed Test Categories
-Please check the following test suites:
-- Authentication Tests (auth.test.js)
-- Order Management Tests (order.test.js)
-- Product API Tests (product.test.js)
-- Product Search Tests (search.test.js)
-
-### Action Required
-1. Review the [workflow logs](${runUrl}) for detailed error messages
-2. Fix the failing tests locally
-3. Verify all tests pass before pushing
-4. Close this issue once resolved
-
-### How to Run Tests Locally
-\`\`\`bash
-cd DoAn/SGU_KTPM/Plant_BE
-npm install
-npm test
-\`\`\`
-
-### Labels
-This issue has been automatically created by GitHub Actions.
-`;
+          const body = [
+            '## Backend Test Failure Report',
+            '',
+            '### Details',
+            `- **Branch:** \`${branch}\``,
+            `- **Commit:** \`${commit}\``,
+            `- **Node Version:** ${nodeVersion}`,
+            `- **Workflow Run:** [View Details](${runUrl})`,
+            `- **Triggered by:** @${context.actor}`,
+            `- **Time:** ${new Date().toISOString()}`,
+            '',
+            '### Test Summary',
+            'One or more unit tests have failed in the Plant_BE project.',
+            '',
+            '### Failed Test Categories',
+            'Please check the following test suites:',
+            '- Authentication Tests (auth.test.js)',
+            '- Order Management Tests (order.test.js)',
+            '- Product API Tests (product.test.js)',
+            '- Product Search Tests (search.test.js)',
+            '',
+            '### Action Required',
+            `1. Review the [workflow logs](${runUrl}) for detailed error messages`,
+            '2. Fix the failing tests locally',
+            '3. Verify all tests pass before pushing',
+            '4. Close this issue once resolved',
+            '',
+            '### How to Run Tests Locally',
+            '```bash',
+            'cd DoAn/SGU_KTPM/Plant_BE',
+            'npm install',
+            'npm test',
+            '```',
+            '',
+            '### Labels',
+            'This issue has been automatically created by GitHub Actions.'
+          ].join('\n');
           
           const issues = await github.rest.issues.listForRepo({
             owner: context.repo.owner,
@@ -119,35 +120,43 @@ This issue has been automatically created by GitHub Actions.
             
             console.log(`Created issue #${newIssue.data.number}`);
             
+            const commentBody = [
+              '### 🔍 Quick Debug Tips',
+              '',
+              '1. Check if all dependencies are properly installed',
+              '2. Verify environment variables are set correctly',
+              '3. Ensure database connections are properly mocked',
+              '4. Review recent code changes that might affect tests',
+              '5. Run tests locally with: `npm test -- --verbose`',
+              '',
+              `cc: @${context.actor}`
+            ].join('\n');
+            
             await github.rest.issues.createComment({
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: newIssue.data.number,
-              body: `### 🔍 Quick Debug Tips
-
-1. Check if all dependencies are properly installed
-2. Verify environment variables are set correctly
-3. Ensure database connections are properly mocked
-4. Review recent code changes that might affect tests
-5. Run tests locally with: \`npm test -- --verbose\`
-
-cc: @${context.actor}`
+              body: commentBody
             });
           } else {
             console.log(`Issue already exists: #${existingIssue.number}`);
+            
+            const commentBody = [
+              '🔄 **Another test failure detected**',
+              '',
+              `- **Commit:** \`${commit}\``,
+              `- **Node Version:** ${nodeVersion}`,
+              `- **Workflow:** [View Run](${runUrl})`,
+              `- **Time:** ${new Date().toISOString()}`,
+              '',
+              'The issue persists. Please review and fix.'
+            ].join('\n');
             
             await github.rest.issues.createComment({
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: existingIssue.number,
-              body: `🔄 **Another test failure detected**
-
-- **Commit:** \`${commit}\`
-- **Node Version:** ${nodeVersion}
-- **Workflow:** [View Run](${runUrl})
-- **Time:** ${new Date().toISOString()}
-
-The issue persists. Please review and fix.`
+              body: commentBody
             });
           }
           
@@ -200,46 +209,47 @@ The issue persists. Please review and fix.`
           
           const title = `🔴 Frontend Cart Test Failed - ${branch} (${commit})`;
           
-          const body = `## Frontend Test Failure Report
-
-### Details
-- **Branch:** \`${branch}\`
-- **Commit:** \`${commit}\`
-- **Test Type:** Frontend (CartContext)
-- **Workflow Run:** [View Details](${runUrl})
-- **Triggered by:** @${context.actor}
-- **Time:** ${new Date().toISOString()}
-
-### Test Summary
-Frontend Cart Context tests have failed in the Plant_FE project.
-
-### Failed Test File
-- \`src/__tests__/CartContext.test.jsx\` - Shopping Cart functionality
-
-### Test Categories
-- addToCart - Thêm sản phẩm vào giỏ hàng
-- removeFromCart - Xóa sản phẩm khỏi giỏ hàng
-- increaseQty - Tăng số lượng sản phẩm
-- decreaseQty - Giảm số lượng sản phẩm
-- clearCart - Xóa toàn bộ giỏ hàng
-- localStorage persistence - Lưu trữ giỏ hàng
-
-### Action Required
-1. Review the [workflow logs](${runUrl}) for detailed error messages
-2. Fix the failing tests locally
-3. Verify all tests pass before pushing
-4. Close this issue once resolved
-
-### How to Run Tests Locally
-\`\`\`bash
-cd DoAn/SGU_KTPM/Plant_FE
-npm install
-npm test
-\`\`\`
-
-### Labels
-This issue has been automatically created by GitHub Actions.
-`;
+          const body = [
+            '## Frontend Test Failure Report',
+            '',
+            '### Details',
+            `- **Branch:** \`${branch}\``,
+            `- **Commit:** \`${commit}\``,
+            '- **Test Type:** Frontend (CartContext)',
+            `- **Workflow Run:** [View Details](${runUrl})`,
+            `- **Triggered by:** @${context.actor}`,
+            `- **Time:** ${new Date().toISOString()}`,
+            '',
+            '### Test Summary',
+            'Frontend Cart Context tests have failed in the Plant_FE project.',
+            '',
+            '### Failed Test File',
+            '- `src/__tests__/CartContext.test.jsx` - Shopping Cart functionality',
+            '',
+            '### Test Categories',
+            '- addToCart - Thêm sản phẩm vào giỏ hàng',
+            '- removeFromCart - Xóa sản phẩm khỏi giỏ hàng',
+            '- increaseQty - Tăng số lượng sản phẩm',
+            '- decreaseQty - Giảm số lượng sản phẩm',
+            '- clearCart - Xóa toàn bộ giỏ hàng',
+            '- localStorage persistence - Lưu trữ giỏ hàng',
+            '',
+            '### Action Required',
+            `1. Review the [workflow logs](${runUrl}) for detailed error messages`,
+            '2. Fix the failing tests locally',
+            '3. Verify all tests pass before pushing',
+            '4. Close this issue once resolved',
+            '',
+            '### How to Run Tests Locally',
+            '```bash',
+            'cd DoAn/SGU_KTPM/Plant_FE',
+            'npm install',
+            'npm test',
+            '```',
+            '',
+            '### Labels',
+            'This issue has been automatically created by GitHub Actions.'
+          ].join('\n');
           
           const issues = await github.rest.issues.listForRepo({
             owner: context.repo.owner,
@@ -265,11 +275,13 @@ This issue has been automatically created by GitHub Actions.
             
             console.log(`Created frontend test issue #${newIssue.data.number}`);
           } else {
+            const commentBody = `🔄 **Frontend test failure still detected** - [View Run](${runUrl})`;
+            
             await github.rest.issues.createComment({
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: existingIssue.number,
-              body: `🔄 **Frontend test failure still detected** - [View Run](${runUrl})`
+              body: commentBody
             });
           }
           

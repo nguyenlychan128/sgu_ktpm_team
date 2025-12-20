@@ -9,14 +9,18 @@
 ## 📊 Kết quả
 
 ### Backend Tests (Plant_BE)
+
 ✅ **9 test cases** covering 4 chức năng:
+
 - 🔐 **Authentication** (2 tests) - Login success/fail
 - 📦 **Order Management** (2 tests) - Create & list orders
 - 🛍️ **Product API** (3 tests) - Get products, get by ID, not found
 - 🔍 **Search** (2 tests) - Keyword & filter search
 
-### Frontend Tests (Plant_FE)  
+### Frontend Tests (Plant_FE)
+
 ✅ **8 test cases** covering Cart functionality:
+
 - 🛒 **Cart Context** (8 tests) - Add, remove, increase, decrease, clear, localStorage
 
 **📈 TỔNG: 17 TEST CASES**
@@ -26,6 +30,7 @@
 ## 📦 Files đã tạo
 
 ### Backend (Plant_BE)
+
 ```
 Plant_BE/
 ├── __tests__/
@@ -42,6 +47,7 @@ Plant_BE/
 ```
 
 ### Frontend (Plant_FE)
+
 ```
 Plant_FE/
 ├── src/__tests__/
@@ -53,6 +59,7 @@ Plant_FE/
 ```
 
 ### GitHub Actions
+
 ```
 .github/workflows/
 └── test.yml
@@ -61,6 +68,7 @@ Plant_FE/
 ```
 
 ### Documentation
+
 ```
 Root/
 ├── UNIT_TEST_SUMMARY.md         ✅ Project overview
@@ -74,6 +82,7 @@ Root/
 ## 🚀 Cách sử dụng
 
 ### 1️⃣ Test Backend locally
+
 ```bash
 cd DoAn/SGU_KTPM/Plant_BE
 npm install
@@ -81,6 +90,7 @@ npm test
 ```
 
 ### 2️⃣ Test Frontend locally
+
 ```bash
 cd DoAn/SGU_KTPM/Plant_FE
 npm install
@@ -88,6 +98,7 @@ npm test
 ```
 
 ### 3️⃣ Push lên GitHub
+
 ```bash
 git add .
 git commit -m "Add complete unit tests for Backend & Frontend"
@@ -95,6 +106,7 @@ git push origin Tuan
 ```
 
 ### 4️⃣ Xem kết quả trên GitHub
+
 1. Vào tab **Actions**
 2. Xem 2 jobs: `test-backend` và `test-frontend`
 3. Nếu fail → Auto create Issue
@@ -103,35 +115,40 @@ git push origin Tuan
 
 ## 🎯 4 Chức năng đã test đầy đủ
 
-| # | Chức năng | Backend | Frontend | Total Tests |
-|---|-----------|---------|----------|-------------|
-| 1 | **Phân quyền** | ✅ auth.test.js (2) | - | 2 |
-| 2 | **Đơn hàng** | ✅ order.test.js (2) | - | 2 |
-| 3 | **Giỏ hàng** | ✅ product.test.js (3) | ✅ CartContext.test.jsx (8) | 11 |
-| 4 | **Tìm kiếm** | ✅ search.test.js (2) | - | 2 |
-| | **TOTAL** | **9 tests** | **8 tests** | **17 tests** |
+| #   | Chức năng      | Backend                | Frontend                    | Total Tests  |
+| --- | -------------- | ---------------------- | --------------------------- | ------------ |
+| 1   | **Phân quyền** | ✅ auth.test.js (2)    | -                           | 2            |
+| 2   | **Đơn hàng**   | ✅ order.test.js (2)   | -                           | 2            |
+| 3   | **Giỏ hàng**   | ✅ product.test.js (3) | ✅ CartContext.test.jsx (8) | 11           |
+| 4   | **Tìm kiếm**   | ✅ search.test.js (2)  | -                           | 2            |
+|     | **TOTAL**      | **9 tests**            | **8 tests**                 | **17 tests** |
 
 ---
 
 ## 🤖 GitHub Actions Features
 
 ### Auto-run triggers:
+
 - ✅ Push to `main`, `develop`, `Tuan`
 - ✅ Pull requests to `main`, `develop`
 - ✅ Manual workflow dispatch
 
 ### When tests PASS ✅
+
 - Green checkmark on commit
 - Coverage reports uploaded
 - Safe to merge
 
 ### When tests FAIL ❌
+
 **Backend fail:**
+
 - Create issue: `🔴 Unit Test Failed - [branch] ([commit])`
 - Labels: `bug`, `automated-test-failure`, `ci/cd`
 - Auto-assign to pusher
 
 **Frontend fail:**
+
 - Create issue: `🔴 Frontend Cart Test Failed - [branch] ([commit])`
 - Labels: `bug`, `automated-test-failure`, `frontend`, `cart`
 - Auto-assign to pusher
@@ -141,26 +158,31 @@ git push origin Tuan
 ## 📖 Documentation đã tạo
 
 1. **[UNIT_TEST_SUMMARY.md](UNIT_TEST_SUMMARY.md)**
+
    - Tổng quan toàn bộ project
    - Chi tiết files đã tạo
    - Hướng dẫn sử dụng
 
 2. **[CART_ARCHITECTURE.md](DoAn/SGU_KTPM/CART_ARCHITECTURE.md)**
+
    - Kiến trúc giỏ hàng
    - Data flow diagram
    - Frontend vs Backend responsibilities
 
 3. **[Plant_BE/TESTING_README.md](DoAn/SGU_KTPM/Plant_BE/TESTING_README.md)**
+
    - Backend testing guide
    - Cách chạy tests
    - Troubleshooting
 
 4. **[Plant_FE/TESTING_README.md](DoAn/SGU_KTPM/Plant_FE/TESTING_README.md)**
+
    - Frontend testing guide
    - Vitest configuration
    - Testing patterns
 
 5. **[PRE_PUSH_CHECKLIST.md](PRE_PUSH_CHECKLIST.md)**
+
    - Checklist trước khi push
    - Common issues & fixes
 
@@ -173,17 +195,20 @@ git push origin Tuan
 ## 🔑 Key Points
 
 ### ✅ Hiểu đúng về Giỏ hàng:
+
 - **Frontend (CartContext):** Quản lý cart state với localStorage
 - **Backend (Product API):** Cung cấp thông tin sản phẩm
 - **Tests cover both sides:** Frontend logic + Backend APIs
 
 ### ✅ Coverage toàn diện:
+
 - Authentication - Login/Register
 - Orders - Create & retrieve
 - Products - List, search, filter, get by ID
 - Cart - Add, remove, update, persist
 
 ### ✅ CI/CD automation:
+
 - Auto test on every push
 - Auto create issues on failure
 - Coverage reports
@@ -207,13 +232,14 @@ git push origin Tuan
 ## 🚨 Lưu ý quan trọng
 
 ### Trước khi push:
+
 ```bash
 # Test Backend
 cd DoAn/SGU_KTPM/Plant_BE
 npm install
 npm test
 
-# Test Frontend  
+# Test Frontend
 cd DoAn/SGU_KTPM/Plant_FE
 npm install
 npm test
@@ -222,7 +248,9 @@ npm test
 ```
 
 ### GitHub Settings cần thiết:
+
 1. **Actions permissions:**
+
    - Settings → Actions → General
    - Workflow permissions: **Read and write permissions** ✅
    - Allow GitHub Actions to create pull requests ✅
@@ -238,6 +266,7 @@ npm test
 ### Nếu gặp vấn đề:
 
 **Backend tests fail:**
+
 ```bash
 cd DoAn/SGU_KTPM/Plant_BE
 npm test -- --verbose
@@ -245,6 +274,7 @@ npm test -- --verbose
 ```
 
 **Frontend tests fail:**
+
 ```bash
 cd DoAn/SGU_KTPM/Plant_FE
 npm test -- --run
@@ -252,6 +282,7 @@ npm test -- --run
 ```
 
 **GitHub Actions fail:**
+
 1. Check Actions tab logs
 2. Review auto-created Issue
 3. Fix locally and push again
@@ -261,6 +292,7 @@ npm test -- --run
 ## 🎊 KẾT LUẬN
 
 ### ✅ Đã hoàn thành:
+
 - **17 unit tests** cho 4 chức năng chính
 - **Backend & Frontend** testing
 - **GitHub Actions CI/CD** với auto issue creation
@@ -268,6 +300,7 @@ npm test -- --run
 - **Ready for production deployment**
 
 ### 🚀 Sẵn sàng:
+
 - Push to GitHub ✅
 - Auto testing ✅
 - Issue tracking ✅

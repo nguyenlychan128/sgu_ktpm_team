@@ -9,30 +9,37 @@ Frontend tests tập trung vào **Cart Context** - chức năng quản lý giỏ
 **8 test cases** bao phủ toàn bộ chức năng giỏ hàng:
 
 1. **addToCart - Thêm sản phẩm mới**
+
    - Test thêm sản phẩm vào giỏ hàng trống
    - Verify localStorage được cập nhật
 
 2. **addToCart - Tăng quantity sản phẩm có sẵn**
+
    - Test thêm sản phẩm đã có trong giỏ
    - Verify quantity được cộng dồn
 
 3. **removeFromCart - Xóa sản phẩm**
+
    - Test xóa một sản phẩm cụ thể
    - Verify localStorage được cập nhật
 
 4. **increaseQty - Tăng số lượng**
+
    - Test tăng quantity của sản phẩm
    - Verify state được cập nhật đúng
 
 5. **decreaseQty - Giảm số lượng**
+
    - Test giảm quantity của sản phẩm
    - Verify state được cập nhật đúng
 
 6. **decreaseQty - Auto remove at 0**
+
    - Test sản phẩm tự động bị xóa khi quantity = 0
    - Verify cart cleanup
 
 7. **clearCart - Xóa toàn bộ giỏ hàng**
+
    - Test xóa tất cả items
    - Verify localStorage được clear
 
@@ -45,12 +52,14 @@ Frontend tests tập trung vào **Cart Context** - chức năng quản lý giỏ
 ## 🚀 Cài đặt
 
 ### Bước 1: Cài đặt dependencies
+
 ```bash
 cd DoAn/SGU_KTPM/Plant_FE
 npm install
 ```
 
 Dependencies cho testing:
+
 - `vitest` - Test runner (Vite-native)
 - `@testing-library/react` - React component testing
 - `@testing-library/jest-dom` - Custom matchers
@@ -61,21 +70,25 @@ Dependencies cho testing:
 ## 🧪 Chạy Tests
 
 ### Chạy tất cả tests
+
 ```bash
 npm test
 ```
 
 ### Watch mode (auto re-run khi có thay đổi)
+
 ```bash
 npm run test:watch
 ```
 
 ### UI mode (interactive test runner)
+
 ```bash
 npm run test:ui
 ```
 
 ### Coverage report
+
 ```bash
 npm test -- --coverage
 ```
@@ -117,25 +130,27 @@ Plant_FE/
 ## 🔧 Test Setup
 
 ### vitest.config.js
+
 ```javascript
-import { defineConfig } from 'vitest/config';
-import react from '@vitejs/plugin-react';
+import { defineConfig } from "vitest/config";
+import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
   test: {
     globals: true,
-    environment: 'jsdom',
-    setupFiles: './src/__tests__/setup.js',
+    environment: "jsdom",
+    setupFiles: "./src/__tests__/setup.js",
     coverage: {
-      provider: 'v8',
-      reporter: ['text', 'json', 'html']
-    }
-  }
+      provider: "v8",
+      reporter: ["text", "json", "html"],
+    },
+  },
 });
 ```
 
 ### setup.js
+
 - Import testing library matchers
 - Configure cleanup after each test
 - Mock window.matchMedia
@@ -164,7 +179,7 @@ expect(result.current.cart).toHaveLength(1);
 ### 3. Testing localStorage
 
 ```javascript
-const savedCart = JSON.parse(localStorage.getItem('cart'));
+const savedCart = JSON.parse(localStorage.getItem("cart"));
 expect(savedCart).toHaveLength(1);
 ```
 
@@ -180,17 +195,18 @@ Tests chạy tự động trên GitHub Actions:
 test-frontend:
   name: Frontend Tests (Cart Context)
   runs-on: ubuntu-latest
-  
+
   steps:
-  - Checkout code
-  - Setup Node.js
-  - Install dependencies  
-  - Run npm test
-  - Upload coverage
-  - Create issue if failed
+    - Checkout code
+    - Setup Node.js
+    - Install dependencies
+    - Run npm test
+    - Upload coverage
+    - Create issue if failed
 ```
 
 ### Khi test fail:
+
 - ✅ Auto create GitHub Issue
 - ✅ Labels: `bug`, `automated-test-failure`, `frontend`, `cart`
 - ✅ Assign to person who pushed
@@ -201,6 +217,7 @@ test-frontend:
 ## 📝 Best Practices
 
 ### ✅ Do's
+
 - Test user behavior, not implementation
 - Use `renderHook` for Context testing
 - Mock localStorage properly
@@ -208,6 +225,7 @@ test-frontend:
 - Test edge cases (empty cart, quantity = 0)
 
 ### ❌ Don'ts
+
 - Don't test implementation details
 - Don't skip cleanup
 - Don't forget to test localStorage
@@ -218,22 +236,33 @@ test-frontend:
 ## 🐛 Troubleshooting
 
 ### Issue: "localStorage is not defined"
+
 **Solution:** Mock localStorage in setup.js
+
 ```javascript
 const localStorageMock = {
   getItem: (key) => store[key] || null,
-  setItem: (key, value) => { store[key] = value; },
-  removeItem: (key) => { delete store[key]; },
-  clear: () => { store = {}; }
+  setItem: (key, value) => {
+    store[key] = value;
+  },
+  removeItem: (key) => {
+    delete store[key];
+  },
+  clear: () => {
+    store = {};
+  },
 };
 global.localStorage = localStorageMock;
 ```
 
 ### Issue: "window.matchMedia is not a function"
+
 **Solution:** Already mocked in setup.js
 
 ### Issue: Tests pass locally but fail on CI
-**Solution:** 
+
+**Solution:**
+
 1. Check Node version consistency
 2. Verify all dependencies in package.json
 3. Check for environment-specific code
@@ -250,6 +279,7 @@ Current coverage targets:
 - **Lines:** > 80%
 
 View coverage report:
+
 ```bash
 npm test -- --coverage
 open coverage/index.html
@@ -262,6 +292,7 @@ open coverage/index.html
 ### Mở rộng Frontend Tests:
 
 1. **Component Tests**
+
    ```javascript
    // Cart.test.jsx
    - Test Cart UI rendering
@@ -270,6 +301,7 @@ open coverage/index.html
    ```
 
 2. **Integration Tests**
+
    ```javascript
    // ProductList.test.jsx
    - Test add to cart from product list

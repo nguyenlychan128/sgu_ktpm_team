@@ -30,16 +30,18 @@ Nếu GitHub Actions bị lỗi ở bước "Create issue on test failure", đó
 ## 📸 Screenshots hướng dẫn
 
 ### Workflow Permissions
+
 ```
 Settings → Actions → General → Workflow permissions
 
 ○ Read repository contents and packages permissions
 ● Read and write permissions  ← Chọn cái này
-  
+
 ☑ Allow GitHub Actions to create and approve pull requests  ← Check vào
 ```
 
 ### Features
+
 ```
 Settings → General → Features
 
@@ -85,7 +87,7 @@ Sau khi sửa permissions, nếu tests **FAIL**, workflow sẽ:
 Nếu tests **PASS**:
 
 1. ✅ Chạy tests
-2. ✅ Upload coverage reports  
+2. ✅ Upload coverage reports
 3. ✅ Workflow success (màu xanh)
 4. ✅ Safe to merge
 
@@ -98,6 +100,7 @@ Nếu tests **PASS**:
 **Nguyên nhân:** GITHUB_TOKEN không có quyền tạo issues
 
 **Giải pháp:**
+
 1. Check lại Workflow permissions (Bước 1 ở trên)
 2. Đảm bảo chọn **"Read and write permissions"**
 3. Save và retry workflow
@@ -123,11 +126,13 @@ Nếu tests **PASS**:
 GitHub Actions tự động tạo một token (`GITHUB_TOKEN`) cho mỗi workflow run.
 
 **Default permissions (cũ):**
+
 - ❌ Chỉ đọc repository
 - ❌ Không thể tạo issues
 - ❌ Không thể comment
 
 **Sau khi set "Read and write":**
+
 - ✅ Đọc repository
 - ✅ Tạo & update issues
 - ✅ Comment vào issues/PRs
@@ -156,11 +161,13 @@ Trước khi push/retry workflow, đảm bảo:
 Sau khi sửa permissions:
 
 ### Cách 1: Re-run failed jobs
+
 1. Vào tab **Actions**
 2. Click vào workflow run bị fail
 3. Click **"Re-run failed jobs"**
 
 ### Cách 2: Push commit mới
+
 ```bash
 git add .
 git commit -m "fix: update workflow permissions"

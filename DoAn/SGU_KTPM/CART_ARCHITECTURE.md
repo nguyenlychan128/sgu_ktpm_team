@@ -3,6 +3,7 @@
 ## 📐 Tổng quan
 
 Hệ thống sử dụng **kiến trúc phân tán** cho quản lý giỏ hàng:
+
 - **Frontend:** Quản lý state giỏ hàng (CartContext + localStorage)
 - **Backend:** Cung cấp Product APIs và xử lý Orders
 
@@ -74,13 +75,13 @@ Plant_FE/
 ```javascript
 // CartContext provides:
 const {
-  cartItems,          // Array of cart items
-  addToCart,          // (product) => void
-  removeFromCart,     // (productId) => void
-  updateQuantity,     // (productId, quantity) => void
-  clearCart,          // () => void
-  getTotalPrice,      // () => number
-  getTotalItems       // () => number
+  cartItems, // Array of cart items
+  addToCart, // (product) => void
+  removeFromCart, // (productId) => void
+  updateQuantity, // (productId, quantity) => void
+  clearCart, // () => void
+  getTotalPrice, // () => number
+  getTotalItems, // () => number
 } = useCart();
 ```
 
@@ -124,12 +125,14 @@ Response: { msg: "Order placed successfully!", orderId }
 ## ✅ Ưu điểm của kiến trúc này
 
 ### Frontend (CartContext + localStorage)
+
 - ✅ **Fast:** Không cần API call mỗi lần thao tác cart
 - ✅ **Offline-ready:** Cart vẫn hoạt động khi mất kết nối
 - ✅ **Persistent:** Giữ cart khi reload trang
 - ✅ **Better UX:** Instant feedback, no loading
 
 ### Backend (Product + Order APIs)
+
 - ✅ **Stateless:** Không cần quản lý cart state
 - ✅ **Simple:** Chỉ handle products và orders
 - ✅ **Scalable:** Dễ scale horizontal
@@ -140,6 +143,7 @@ Response: { msg: "Order placed successfully!", orderId }
 ## 🧪 Testing Strategy
 
 ### Frontend Tests (Không trong scope này)
+
 ```javascript
 // CartContext.test.jsx
 - Test addToCart()
@@ -150,6 +154,7 @@ Response: { msg: "Order placed successfully!", orderId }
 ```
 
 ### Backend Tests (✅ Đã implement)
+
 ```javascript
 // product.test.js
 ✅ Test GET /api/product - List products
@@ -165,11 +170,13 @@ Response: { msg: "Order placed successfully!", orderId }
 ## 🔐 Security Considerations
 
 ### Frontend Cart
+
 - ⚠️ **Không tin tưởng frontend data** khi checkout
 - Frontend cart chỉ là UX/UI state
 - Có thể bị user modify trong localStorage
 
 ### Backend Validation
+
 ```javascript
 // Khi checkout, backend PHẢI:
 ✅ Verify product IDs exist
@@ -221,19 +228,23 @@ Response: { msg: "Order placed successfully!", orderId }
 ## 💡 Best Practices được áp dụng
 
 ### 1. **Separation of Concerns**
+
 - Frontend: UI State & User Experience
 - Backend: Business Logic & Data Persistence
 
 ### 2. **Progressive Enhancement**
+
 - Cart hoạt động ngay cả khi backend chậm
 - Graceful degradation khi offline
 
 ### 3. **Security First**
+
 - Frontend cart chỉ là "draft"
 - Backend validate mọi thứ khi checkout
 - Price/stock được fetch real-time khi đặt hàng
 
 ### 4. **Performance Optimized**
+
 - localStorage cho instant cart updates
 - API calls chỉ khi cần (product details, checkout)
 - Minimize backend load
@@ -250,6 +261,7 @@ Response: { msg: "Order placed successfully!", orderId }
 4. ✅ Secure - Backend validates khi checkout
 
 **Backend tests** tập trung vào:
+
 - Product APIs (để FE build cart)
 - Order APIs (để FE checkout cart)
 - Auth APIs (để secure checkout)
