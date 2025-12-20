@@ -19,11 +19,11 @@
 
 ### Frontend Tests (Plant_FE)
 
-✅ **8 test cases** covering Cart functionality:
+✅ **9 test cases** covering Cart functionality:
 
-- 🛒 **Cart Context** (8 tests) - Add, remove, increase, decrease, clear, localStorage
+- 🛒 **Cart Context** (9 tests) - Add, remove, increase, decrease, clear, localStorage
 
-**📈 TỔNG: 17 TEST CASES**
+**📈 TỔNG: 18 TEST CASES**
 
 ---
 
@@ -52,7 +52,7 @@ Plant_BE/
 Plant_FE/
 ├── src/__tests__/
 │   ├── setup.js
-│   └── CartContext.test.jsx      ✅ 8 tests
+│   └── CartContext.test.jsx      ✅ 9 tests
 ├── vitest.config.js
 ├── package.json (updated)
 └── TESTING_README.md
@@ -119,9 +119,9 @@ git push origin Tuan
 | --- | -------------- | ---------------------- | --------------------------- | ------------ |
 | 1   | **Phân quyền** | ✅ auth.test.js (2)    | -                           | 2            |
 | 2   | **Đơn hàng**   | ✅ order.test.js (2)   | -                           | 2            |
-| 3   | **Giỏ hàng**   | ✅ product.test.js (3) | ✅ CartContext.test.jsx (8) | 11           |
+| 3   | **Giỏ hàng**   | ✅ product.test.js (3) | ✅ CartContext.test.jsx (9) | 12           |
 | 4   | **Tìm kiếm**   | ✅ search.test.js (2)  | -                           | 2            |
-|     | **TOTAL**      | **9 tests**            | **8 tests**                 | **17 tests** |
+|     | **TOTAL**      | **9 tests**            | **9 tests**                 | **18 tests** |
 
 ---
 

@@ -8,7 +8,7 @@ Dự án đã được thiết lập đầy đủ với unit tests cho **Backend
 
 ## 📦 Files đã tạo
 
-### 1. Backend Test Files (Plant_BE) - 8 test cases
+### 1. Backend Test Files (Plant_BE) - 9 test cases
 
 #### `Plant_BE/__tests__/auth.test.js` - Authentication Tests
 
@@ -31,7 +31,7 @@ Dự án đã được thiết lập đầy đủ với unit tests cho **Backend
 - ✅ Test tìm kiếm sản phẩm với keyword
 - ✅ Test tìm kiếm với filters (category, price)
 
-### 2. Frontend Test Files (Plant_FE) - 8 test cases
+### 2. Frontend Test Files (Plant_FE) - 9 test cases
 
 #### `Plant_FE/src/__tests__/CartContext.test.jsx` - Cart Tests
 
@@ -42,7 +42,8 @@ Dự án đã được thiết lập đầy đủ với unit tests cho **Backend
 - ✅ Test decreaseQty - Giảm số lượng sản phẩm
 - ✅ Test decreaseQty - Auto remove khi quantity = 0
 - ✅ Test clearCart - Xóa toàn bộ giỏ hàng
-- ✅ Test localStorage persistence - Lưu/Load giỏ hàng
+- ✅ Test localStorage - Persist cart khi thêm items
+- ✅ Test localStorage - Load cart từ localStorage khi khởi tạo
 
 --- 2. Configuration Files
 
@@ -138,13 +139,13 @@ Dự án đã được thiết lập đầy đủ với unit tests cho **Backend
 
 | Chức năng           | File Test            | Test Cases | Functions                                                                    |
 | ------------------- | -------------------- | ---------- | ---------------------------------------------------------------------------- |
-| **Giỏ hàng (Cart)** | CartContext.test.jsx | 8 cases    | addToCart, removeFromCart, increaseQty, decreaseQty, clearCart, localStorage |
+| **Giỏ hàng (Cart)** | CartContext.test.jsx | 9 cases    | addToCart, removeFromCart, increaseQty, decreaseQty, clearCart, localStorage |
 
-**Frontend Total: 8 test cases**
+**Frontend Total: 9 test cases**
 
 ---
 
-**📊 Tổng cộng: 17 test cases cho 4 chức năng chính**
+**📊 Tổng cộng: 18 test cases cho 4 chức năng chính**
 
 > **📝 Về Giỏ hàng:** Giỏ hàng được quản lý hoàn toàn ở **Frontend** thông qua CartContext và localStorage.
 >

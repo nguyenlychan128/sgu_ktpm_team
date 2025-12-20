@@ -6,7 +6,7 @@ Frontend tests tập trung vào **Cart Context** - chức năng quản lý giỏ
 
 ### 🛒 Cart Context Tests (`CartContext.test.jsx`)
 
-**8 test cases** bao phủ toàn bộ chức năng giỏ hàng:
+**9 test cases** bao phủ toàn bộ chức năng giỏ hàng:
 
 1. **addToCart - Thêm sản phẩm mới**
 
@@ -43,9 +43,14 @@ Frontend tests tập trung vào **Cart Context** - chức năng quản lý giỏ
    - Test xóa tất cả items
    - Verify localStorage được clear
 
-8. **localStorage persistence**
-   - Test lưu cart vào localStorage
+8. **localStorage persistence - Save**
+
+   - Test lưu cart vào localStorage khi thêm items
+   - Verify dữ liệu được serialize đúng
+
+9. **localStorage persistence - Load**
    - Test load cart từ localStorage khi khởi tạo
+   - Verify state được restore đúng
 
 ---
 
