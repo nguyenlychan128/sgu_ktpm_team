@@ -21,7 +21,6 @@
 - [Testing](#-testing)
 - [CI/CD Pipeline](#-cicd-pipeline)
 - [Cấu trúc thư mục](#-cấu-trúc-thư-mục)
-- [API Documentation](#-api-documentation)
 - [Tính năng chính](#-tính-năng-chính)
 - [Team Members](#-team-members)
 - [License](#-license)
@@ -377,16 +376,6 @@ test-frontend:
 3. Xem logs chi tiết từng test case
 4. Download coverage reports (Artifacts)
 
-**Example output:**
-
-```
-PASS  __tests__/auth.test.js
-  ✓ should login successfully (120ms)
-  ✓ should fail with wrong password (80ms)
-
-Test Suites: 2 passed, 2 failed, 4 total
-Tests:       6 passed, 3 failed, 9 total
-```
 
 📄 Chi tiết: [GITHUB_ACTIONS_SETUP.md](GITHUB_ACTIONS_SETUP.md)
 
@@ -467,69 +456,6 @@ sgu_ktpm_team/
 └── PRE_PUSH_CHECKLIST.md             # Checklist trước khi push
 ```
 
----
-
-## 📖 API Documentation
-
-### 🔐 Authentication
-
-| Method | Endpoint             | Description        | Auth Required |
-| ------ | -------------------- | ------------------ | ------------- |
-| POST   | `/api/auth/login`    | Đăng nhập          | ❌            |
-| POST   | `/api/auth/register` | Đăng ký            | ❌            |
-| GET    | `/api/auth/profile`  | Lấy thông tin user | ✅            |
-
-### 🛍️ Products
-
-| Method | Endpoint            | Description            | Auth Required |
-| ------ | ------------------- | ---------------------- | ------------- |
-| GET    | `/api/products`     | Lấy danh sách sản phẩm | ❌            |
-| GET    | `/api/products/:id` | Lấy chi tiết sản phẩm  | ❌            |
-| POST   | `/api/products`     | Tạo sản phẩm mới       | ✅ (Admin)    |
-| PUT    | `/api/products/:id` | Cập nhật sản phẩm      | ✅ (Admin)    |
-| DELETE | `/api/products/:id` | Xóa sản phẩm           | ✅ (Admin)    |
-
-### 📦 Orders
-
-| Method | Endpoint          | Description           | Auth Required |
-| ------ | ----------------- | --------------------- | ------------- |
-| GET    | `/api/orders`     | Lấy đơn hàng của user | ✅            |
-| GET    | `/api/orders/:id` | Chi tiết đơn hàng     | ✅            |
-| POST   | `/api/orders`     | Tạo đơn hàng mới      | ✅            |
-| PUT    | `/api/orders/:id` | Cập nhật trạng thái   | ✅ (Admin)    |
-
-### 🔍 Search
-
-| Method | Endpoint                               | Description       | Auth Required |
-| ------ | -------------------------------------- | ----------------- | ------------- |
-| GET    | `/api/search?q=keyword`                | Tìm kiếm sản phẩm | ❌            |
-| GET    | `/api/search?category=indoor`          | Lọc theo category | ❌            |
-| GET    | `/api/search?minPrice=50&maxPrice=200` | Lọc theo giá      | ❌            |
-
-**Example Request:**
-
-```bash
-curl -X POST http://localhost:3000/api/auth/login \
-  -H "Content-Type: application/json" \
-  -d '{"email":"admin@gmail.com","password":"admin123456"}'
-```
-
-**Example Response:**
-
-```json
-{
-  "success": true,
-  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
-  "user": {
-    "id": 1,
-    "email": "admin@gmail.com",
-    "role": "admin"
-  }
-}
-```
-
----
-
 ## ✨ Tính năng chính
 
 ### 👥 Người dùng (User)
@@ -547,7 +473,6 @@ curl -X POST http://localhost:3000/api/auth/login \
 - ✅ Quản lý sản phẩm (CRUD)
 - ✅ Quản lý đơn hàng (xem, cập nhật trạng thái)
 - ✅ Quản lý người dùng
-- ✅ Dashboard thống kê
 
 ### 🧪 Testing & Quality
 
