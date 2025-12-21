@@ -1,0 +1,333 @@
+name: Unit Tests CI
+
+on:
+  push:
+    branches: [main, develop, Tuan]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+jobs:
+  test-backend:
+    name: Backend Tests (Node.js 20.x)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20.x"
+          cache: "npm"
+          cache-dependency-path: DoAn/SGU_KTPM/Plant_BE/package-lock.json
+
+      - name: Install dependencies
+        working-directory: DoAn/SGU_KTPM/Plant_BE
+        run: npm ci
+
+      - name: Run Backend Tests
+        id: test
+        working-directory: DoAn/SGU_KTPM/Plant_BE
+        run: |
+          echo "🧪 Running Backend Unit Tests..."
+          echo "=================================="
+          npm test -- --verbose || TEST_EXIT_CODE=$?
+          if [ ! -z "$TEST_EXIT_CODE" ] && [ "$TEST_EXIT_CODE" != "0" ]; then
+            echo "TEST_FAILED=true" >> $GITHUB_ENV
+          fi
+          echo "=================================="
+          echo "✅ Test execution finished"
+
+      - name: Display Test Results
+        if: always()
+        run: |
+          echo ""
+          echo "📊 Backend Test Execution Complete"
+          if [ "${{ env.TEST_FAILED }}" == "true" ]; then
+            echo "❌ Status: Some tests FAILED"
+          else
+            echo "✅ Status: All tests PASSED"
+          fi
+          echo ""
+
+      - name: Upload coverage reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report-backend
+          path: DoAn/SGU_KTPM/Plant_BE/coverage/
+          retention-days: 7
+
+      - name: Create issue on test failure
+        if: env.TEST_FAILED == 'true'
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const runUrl = `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const commit = context.sha.substring(0, 7);
+            const branch = context.ref.replace('refs/heads/', '');
+
+            const title = `🔴 Backend Test Failed - ${branch} (${commit})`;
+
+            const body = [
+              '## ❌ Backend Test Failure Report',
+              '',
+              '### 📋 Details',
+              `- **Branch:** \`${branch}\``,
+              `- **Commit:** \`${commit}\``,
+              '- **Node Version:** 20.x',
+              `- **Workflow Run:** [View Details](${runUrl})`,
+              `- **Triggered by:** @${context.actor}`,
+              `- **Time:** ${new Date().toISOString()}`,
+              '',
+              '### 📊 Test Summary',
+              '⚠️ **Some backend unit tests have failed.**',
+              '',
+              `👉 **[Click here to view detailed test results](${runUrl})**`,
+              '',
+              'The test output will show exactly which tests passed/failed:',
+              '```',
+              'Test Suites: X failed, Y passed, Z total',
+              'Tests:       A failed, B passed, C total',
+              '```',
+              '',
+              '### 🔍 Action Required',
+              '',
+              `1. **Check the logs:** [View workflow run](${runUrl})`,
+              '2. **Identify failed tests:** Look for ❌ or FAIL markers in the output',
+              '3. **Run tests locally:**',
+              '   ```bash',
+              '   cd DoAn/SGU_KTPM/Plant_BE',
+              '   npm test',
+              '   ```',
+              '4. **Fix the failing tests** in your code (NOT the test files)',
+              '5. **Verify locally** that all tests pass',
+              '6. **Push your fixes** and verify this workflow succeeds',
+              '7. **Close this issue** once resolved',
+              '',
+              '### 📚 Test Suites Available',
+              '- `auth.test.js` - Authentication (2 tests)',
+              '- `order.test.js` - Order Management (2 tests)',
+              '- `product.test.js` - Product API (3 tests)',
+              '- `search.test.js` - Product Search (2 tests)',
+              '',
+              '---',
+              '',
+              '_This issue was automatically created by GitHub Actions._'
+            ].join('\n');
+
+            const issues = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              labels: 'automated-test-failure',
+              per_page: 100
+            });
+
+            const existingIssue = issues.data.find(issue => 
+              issue.title.includes(commit) && issue.title.includes('Backend Test Failed')
+            );
+
+            if (!existingIssue) {
+              const newIssue = await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title: title,
+                body: body,
+                labels: ['bug', 'automated-test-failure', 'backend', 'ci/cd'],
+                assignees: [context.actor]
+              });
+              
+              console.log(`Created issue #${newIssue.data.number}`);
+              
+              const commentBody = [
+                '### 🔍 Quick Debug Tips',
+                '',
+                '1. Check if all dependencies are properly installed',
+                '2. Verify environment variables are set correctly',
+                '3. Ensure database connections are properly mocked',
+                '4. Review recent code changes that might affect tests',
+                '5. Run tests locally with: `npm test -- --verbose`',
+                '',
+                `cc: @${context.actor}`
+              ].join('\n');
+              
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: newIssue.data.number,
+                body: commentBody
+              });
+            } else {
+              console.log(`Issue already exists: #${existingIssue.number}`);
+              
+              const commentBody = [
+                '🔄 **Another test failure detected**',
+                '',
+                `- **Commit:** \`${commit}\``,
+                '- **Node Version:** 20.x',
+                `- **Workflow:** [View Run](${runUrl})`,
+                `- **Time:** ${new Date().toISOString()}`,
+                '',
+                'The issue persists. Please review and fix.'
+              ].join('\n');
+              
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existingIssue.number,
+                body: commentBody
+              });
+            }
+
+  test-frontend:
+    name: Frontend Tests (Cart Context)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20.x"
+          cache: "npm"
+          cache-dependency-path: DoAn/SGU_KTPM/Plant_FE/package-lock.json
+
+      - name: Install dependencies
+        working-directory: DoAn/SGU_KTPM/Plant_FE
+        run: npm ci
+
+      - name: Run Frontend Tests
+        id: test-fe
+        working-directory: DoAn/SGU_KTPM/Plant_FE
+        run: |
+          echo "🧪 Running Frontend Cart Tests..."
+          echo "====================================="
+          npm test || FE_TEST_EXIT_CODE=$?
+          if [ ! -z "$FE_TEST_EXIT_CODE" ] && [ "$FE_TEST_EXIT_CODE" != "0" ]; then
+            echo "FE_TEST_FAILED=true" >> $GITHUB_ENV
+          fi
+          echo "====================================="
+          echo "✅ Test execution finished"
+
+      - name: Display Frontend Test Results
+        if: always()
+        run: |
+          echo ""
+          echo "📊 Frontend Test Execution Complete"
+          if [ "${{ env.FE_TEST_FAILED }}" == "true" ]; then
+            echo "❌ Status: Some Cart tests FAILED"
+          else
+            echo "✅ Status: All Cart tests PASSED"
+          fi
+          echo ""
+
+      - name: Upload coverage reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report-frontend
+          path: DoAn/SGU_KTPM/Plant_FE/coverage/
+          retention-days: 7
+
+      - name: Create issue on frontend test failure
+        if: env.FE_TEST_FAILED == 'true'
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const runUrl = `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const commit = context.sha.substring(0, 7);
+            const branch = context.ref.replace('refs/heads/', '');
+
+            const title = `🔴 Frontend Cart Test Failed - ${branch} (${commit})`;
+
+            const body = [
+              '## ❌ Frontend Test Failure Report',
+              '',
+              '### 📋 Details',
+              `- **Branch:** \`${branch}\``,
+              `- **Commit:** \`${commit}\``,
+              '- **Test Type:** Frontend (React + Vitest)',
+              `- **Workflow Run:** [View Details](${runUrl})`,
+              `- **Triggered by:** @${context.actor}`,
+              `- **Time:** ${new Date().toISOString()}`,
+              '',
+              '### 📊 Test Summary',
+              '⚠️ **Some frontend Cart tests have failed.**',
+              '',
+              `👉 **[Click here to view detailed test results](${runUrl})**`,
+              '',
+              'The test output will show exactly which tests passed/failed:',
+              '```',
+              '✓ src/__tests__/CartContext.test.jsx (9)',
+              '  ✓ addToCart - should add new product',
+              '  ✗ clearCart - should clear all items',
+              '  ...',
+              '```',
+              '',
+              '### 🔍 Action Required',
+              '',
+              `1. **Check the logs:** [View workflow run](${runUrl})`,
+              '2. **Identify failed tests:** Look for ✗ or FAIL markers in the output',
+              '3. **Run tests locally:**',
+              '   ```bash',
+              '   cd DoAn/SGU_KTPM/Plant_FE',
+              '   npm test',
+              '   ```',
+              '4. **Fix the failing code** in CartContext.jsx (NOT the test file)',
+              '5. **Verify locally** that all tests pass',
+              '6. **Push your fixes** and verify this workflow succeeds',
+              '7. **Close this issue** once resolved',
+              '',
+              '### 🛒 Cart Test Cases (9 total)',
+              '- `addToCart` - Add new product (2 tests)',
+              '- `removeFromCart` - Remove from cart (1 test)',
+              '- `increaseQty` - Increase quantity (1 test)',
+              '- `decreaseQty` - Decrease quantity (2 tests)',
+              '- `clearCart` - Clear all items (1 test)',
+              '- `localStorage` - Persistence (2 tests)',
+              '',
+              '---',
+              '',
+              '_This issue was automatically created by GitHub Actions._'
+            ].join('\n');
+
+            const issues = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              labels: 'automated-test-failure',
+              per_page: 100
+            });
+
+            const existingIssue = issues.data.find(issue => 
+              issue.title.includes(commit) && issue.title.includes('Frontend Cart Test Failed')
+            );
+
+            if (!existingIssue) {
+              const newIssue = await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title: title,
+                body: body,
+                labels: ['bug', 'automated-test-failure', 'frontend', 'cart'],
+                assignees: [context.actor]
+              });
+              
+              console.log(`Created frontend test issue #${newIssue.data.number}`);
+            } else {
+              const commentBody = `🔄 **Frontend test failure still detected** - [View Run](${runUrl})`;
+              
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existingIssue.number,
+                body: commentBody
+              });
+            }
