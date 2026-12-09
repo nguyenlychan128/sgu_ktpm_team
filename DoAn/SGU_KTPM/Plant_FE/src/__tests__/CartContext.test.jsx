@@ -77,6 +77,20 @@ describe('Cart Context Tests (Frontend Giỏ hàng)', () => {
       expect(result.current.cart[0].quantity).toBe(3); // 2 + 1
     });
 
+    it('khi thêm sản phẩm trùng, không sửa nhầm sản phẩm khác', () => {
+      const wrapper = ({ children }) => <CartProvider>{children}</CartProvider>;
+      const { result } = renderHook(() => useCart(), { wrapper });
+
+      act(() => {
+        result.current.addToCart({ id: 1, name: 'A', price: 1000 }, 1);
+        result.current.addToCart({ id: 2, name: 'B', price: 1000 }, 5);
+      });
+      act(() => result.current.addToCart({ id: 1, name: 'A', price: 1000 }, 1));
+
+      expect(result.current.cart.find((i) => i.id === 1).quantity).toBe(2);
+      expect(result.current.cart.find((i) => i.id === 2).quantity).toBe(5); // không đổi
+    });
+
     it('should merge items when id types differ (string from cart, number from API)', () => {
       const wrapper = ({ children }) => <CartProvider>{children}</CartProvider>;
       const { result } = renderHook(() => useCart(), { wrapper });
@@ -168,6 +182,20 @@ describe('Cart Context Tests (Frontend Giỏ hàng)', () => {
   });
 
   describe('increaseQty - Tăng số lượng sản phẩm', () => {
+    it('chỉ tăng sản phẩm được chọn, không đụng sản phẩm khác', () => {
+      const wrapper = ({ children }) => <CartProvider>{children}</CartProvider>;
+      const { result } = renderHook(() => useCart(), { wrapper });
+
+      act(() => {
+        result.current.addToCart({ id: 1, name: 'A', price: 1000 }, 1);
+        result.current.addToCart({ id: 2, name: 'B', price: 1000 }, 3);
+      });
+      act(() => result.current.increaseQty(1));
+
+      expect(result.current.cart.find((i) => i.id === 1).quantity).toBe(2);
+      expect(result.current.cart.find((i) => i.id === 2).quantity).toBe(3); // không đổi
+    });
+
     it('should increase product quantity', () => {
       const wrapper = ({ children }) => <CartProvider>{children}</CartProvider>;
       const { result } = renderHook(() => useCart(), { wrapper });
@@ -189,6 +217,20 @@ describe('Cart Context Tests (Frontend Giỏ hàng)', () => {
   });
 
   describe('decreaseQty - Giảm số lượng sản phẩm', () => {
+    it('chỉ giảm sản phẩm được chọn, không đụng sản phẩm khác', () => {
+      const wrapper = ({ children }) => <CartProvider>{children}</CartProvider>;
+      const { result } = renderHook(() => useCart(), { wrapper });
+
+      act(() => {
+        result.current.addToCart({ id: 1, name: 'A', price: 1000 }, 3);
+        result.current.addToCart({ id: 2, name: 'B', price: 1000 }, 3);
+      });
+      act(() => result.current.decreaseQty(1));
+
+      expect(result.current.cart.find((i) => i.id === 1).quantity).toBe(2);
+      expect(result.current.cart.find((i) => i.id === 2).quantity).toBe(3); // không đổi
+    });
+
     it('should decrease product quantity', () => {
       const wrapper = ({ children }) => <CartProvider>{children}</CartProvider>;
       const { result } = renderHook(() => useCart(), { wrapper });
@@ -257,6 +299,27 @@ describe('Cart Context Tests (Frontend Giỏ hàng)', () => {
   });
 
   describe('localStorage persistence - Lưu trữ giỏ hàng', () => {
+    it('localStorage rỗng → giỏ hàng trống', () => {
+      const wrapper = ({ children }) => <CartProvider>{children}</CartProvider>;
+      const { result } = renderHook(() => useCart(), { wrapper });
+      expect(result.current.cart).toEqual([]);
+    });
+
+    it('localStorage chứa JSON hỏng → reset về [] thay vì crash', () => {
+      localStorage.setItem('cart', 'not-json{');
+      const wrapper = ({ children }) => <CartProvider>{children}</CartProvider>;
+      const { result } = renderHook(() => useCart(), { wrapper });
+      expect(result.current.cart).toEqual([]);
+      expect(localStorage.getItem('cart')).toBeNull();
+    });
+
+    it('localStorage chứa JSON không phải mảng → reset về []', () => {
+      localStorage.setItem('cart', '{"foo":1}');
+      const wrapper = ({ children }) => <CartProvider>{children}</CartProvider>;
+      const { result } = renderHook(() => useCart(), { wrapper });
+      expect(result.current.cart).toEqual([]);
+    });
+
     it('should persist cart to localStorage when adding items', () => {
       const wrapper = ({ children }) => <CartProvider>{children}</CartProvider>;
       const { result } = renderHook(() => useCart(), { wrapper });
