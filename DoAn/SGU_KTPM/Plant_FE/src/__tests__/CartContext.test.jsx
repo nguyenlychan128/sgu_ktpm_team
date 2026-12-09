@@ -1,5 +1,5 @@
 // Frontend Cart Tests - Testing CartContext functionality
-// Note: Đây là FRONTEND test, chạy với Jest + React Testing Library
+// Note: Đây là FRONTEND test, chạy với Vitest + React Testing Library
 
 import { renderHook, act } from '@testing-library/react';
 import { CartProvider, useCart } from '../contexts/CartContext';
@@ -75,6 +75,23 @@ describe('Cart Context Tests (Frontend Giỏ hàng)', () => {
       // Should have only 1 item but quantity increased
       expect(result.current.cart).toHaveLength(1);
       expect(result.current.cart[0].quantity).toBe(3); // 2 + 1
+    });
+
+    it('should merge items when id types differ (string from cart, number from API)', () => {
+      const wrapper = ({ children }) => <CartProvider>{children}</CartProvider>;
+      const { result } = renderHook(() => useCart(), { wrapper });
+
+      act(() => {
+        result.current.addToCart({ id: '1', name: 'Cây Sen Đá', price: 150000 }, 1);
+      });
+      act(() => {
+        result.current.addToCart({ id: 1, name: 'Cây Sen Đá', price: 150000 }, 2);
+      });
+
+      // Regression: trước đây findIndex dùng Number(...) nhưng map dùng ===,
+      // nên tạo ra 2 dòng trùng cùng một sản phẩm.
+      expect(result.current.cart).toHaveLength(1);
+      expect(result.current.cart[0].quantity).toBe(3);
     });
   });
 
