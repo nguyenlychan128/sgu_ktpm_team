@@ -3,10 +3,17 @@ import { createContext, useContext, useState, useEffect } from "react";
 const CartContext = createContext();
 
 export function CartProvider({ children }) {
-  // load giỏ hàng từ localStorage (nếu có)
+  // load giỏ hàng từ localStorage (nếu có); chịu được JSON hỏng
   const [cart, setCart] = useState(() => {
-    const savedCart = localStorage.getItem("cart");
-    return savedCart ? JSON.parse(savedCart) : [];
+    try {
+      const savedCart = localStorage.getItem("cart");
+      if (!savedCart) return [];
+      const parsed = JSON.parse(savedCart);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      localStorage.removeItem("cart"); // dữ liệu cũ hỏng → reset
+      return [];
+    }
   });
 
   // Một nguồn duy nhất cho localStorage: effect này chịu trách nhiệm lưu/xoá.
@@ -44,10 +51,9 @@ export function CartProvider({ children }) {
   };
 
   const increaseQty = (productId) => {
-    // console.log("Đã tăng sản phẩm");
     setCart((prevCart) =>
       prevCart.map((item) =>
-        item.id === productId
+        Number(item.id) === Number(productId)
           ? { ...item, quantity: item.quantity + 1 }
           : item
       )
@@ -55,11 +61,10 @@ export function CartProvider({ children }) {
   };
 
   const decreaseQty = (productId) => {
-    // console.log("Đã giảm sản phẩm");
     setCart((prevCart) =>
       prevCart
         .map((item) =>
-          item.id === productId
+          Number(item.id) === Number(productId)
             ? { ...item, quantity: item.quantity - 1 }
             : item
         )
@@ -68,7 +73,7 @@ export function CartProvider({ children }) {
   };
 
   const removeFromCart = (productId) => {
-    setCart((prevCart) => prevCart.filter((item) => item.id !== productId));
+    setCart((prevCart) => prevCart.filter((item) => Number(item.id) !== Number(productId)));
   };
 
   const clearCart = () => {
