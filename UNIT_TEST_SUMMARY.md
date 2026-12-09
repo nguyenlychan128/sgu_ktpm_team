@@ -8,17 +8,20 @@ Dự án đã được thiết lập đầy đủ với unit tests cho **Backend
 
 ## 📦 Files đã tạo
 
-### 1. Backend Test Files (Plant_BE) - 9 test cases
+### 1. Backend Test Files (Plant_BE) - 12 test cases
 
 #### `Plant_BE/__tests__/auth.test.js` - Authentication Tests
 
 - ✅ Test login thành công với credentials đúng
 - ✅ Test login thất bại với password sai
+- ✅ Test email không tồn tại (không gọi comparePassword)
 
 #### `Plant_BE/__tests__/order.test.js` - Order Management Tests
 
 - ✅ Test tạo đơn hàng thành công
 - ✅ Test lấy danh sách đơn hàng của user
+- ✅ Test từ chối request không có token (401)
+- ✅ Test từ chối token không hợp lệ (403)
 
 #### `Plant_BE/__tests__/product.test.js` - Product API Tests
 
@@ -31,12 +34,13 @@ Dự án đã được thiết lập đầy đủ với unit tests cho **Backend
 - ✅ Test tìm kiếm sản phẩm với keyword
 - ✅ Test tìm kiếm với filters (category, price)
 
-### 2. Frontend Test Files (Plant_FE) - 9 test cases
+### 2. Frontend Test Files (Plant_FE) - 10 test cases
 
 #### `Plant_FE/src/__tests__/CartContext.test.jsx` - Cart Tests
 
 - ✅ Test addToCart - Thêm sản phẩm mới vào giỏ
 - ✅ Test addToCart - Tăng quantity khi thêm sản phẩm đã có
+- ✅ Test addToCart - Gộp item khi id khác kiểu (string vs number)
 - ✅ Test removeFromCart - Xóa sản phẩm khỏi giỏ hàng
 - ✅ Test increaseQty - Tăng số lượng sản phẩm
 - ✅ Test decreaseQty - Giảm số lượng sản phẩm
@@ -88,7 +92,7 @@ Dự án đã được thiết lập đầy đủ với unit tests cho **Backend
 **Tính năng chính:**
 
 - ✅ Auto run tests on push/PR
-- ✅ Test với Node.js 18.x và 20.x
+- ✅ Test với Node.js 20.x
 - ✅ Generate coverage reports
 - ✅ **Auto create GitHub Issues khi test fail**
 - ✅ Upload coverage artifacts
@@ -128,24 +132,24 @@ Dự án đã được thiết lập đầy đủ với unit tests cho **Backend
 
 | Chức năng              | File Test       | Test Cases | API Endpoints                             |
 | ---------------------- | --------------- | ---------- | ----------------------------------------- |
-| **Phân quyền (Auth)**  | auth.test.js    | 2 cases    | POST /api/user/login                      |
-| **Đơn hàng (Order)**   | order.test.js   | 2 cases    | POST /api/order, GET /api/order/my-orders |
+| **Phân quyền (Auth)**  | auth.test.js    | 3 cases    | POST /api/user/login                      |
+| **Đơn hàng (Order)**   | order.test.js   | 4 cases    | POST /api/orders, GET /api/orders/my-orders |
 | **Sản phẩm (Product)** | product.test.js | 3 cases    | GET /api/product, GET /api/product/:id    |
 | **Tìm kiếm (Search)**  | search.test.js  | 2 cases    | GET /api/product (with filters)           |
 
-**Backend Total: 9 test cases**
+**Backend Total: 12 test cases**
 
 ### Frontend (Plant_FE)
 
 | Chức năng           | File Test            | Test Cases | Functions                                                                    |
 | ------------------- | -------------------- | ---------- | ---------------------------------------------------------------------------- |
-| **Giỏ hàng (Cart)** | CartContext.test.jsx | 9 cases    | addToCart, removeFromCart, increaseQty, decreaseQty, clearCart, localStorage |
+| **Giỏ hàng (Cart)** | CartContext.test.jsx | 10 cases   | addToCart, removeFromCart, increaseQty, decreaseQty, clearCart, localStorage |
 
-**Frontend Total: 9 test cases**
+**Frontend Total: 10 test cases**
 
 ---
 
-**📊 Tổng cộng: 18 test cases cho 4 chức năng chính**
+**📊 Tổng cộng: 22 test cases (12 Backend + 10 Frontend) cho 4 chức năng chính**
 
 > **📝 Về Giỏ hàng:** Giỏ hàng được quản lý hoàn toàn ở **Frontend** thông qua CartContext và localStorage.
 >
@@ -209,6 +213,8 @@ git push origin Tuan
 
 ## 📊 Coverage Report
 
+Số liệu đo được ở Sprint 1: Backend 43.27% statements / 47.82% branches / 26.08% functions; Frontend 2.85% statements (CartContext riêng 96.51%). `coverageThreshold` đã được thiết lập làm baseline và sẽ tăng dần.
+
 Sau khi chạy tests, coverage report sẽ được tạo trong thư mục `coverage/`:
 
 ```
@@ -232,7 +238,7 @@ Xem coverage trên GitHub:
 - **Supertest** v6.3.3 - HTTP assertions
 - **GitHub Actions** - CI/CD
 - **GitHub Script** - Auto create issues
-- **Node.js** 18.x, 20.x - Runtime
+- **Node.js** 20.x - Runtime
 
 ---
 

@@ -34,7 +34,7 @@ PASS  __tests__/search.test.js
     ✓ GET /api/product - Search products with filters (XXms)
 
 Test Suites: 4 passed, 4 total
-Tests:       8 passed, 8 total
+Tests:       12 passed, 12 total
 ```
 
 ## 🤖 GitHub Actions

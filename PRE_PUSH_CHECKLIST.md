@@ -18,7 +18,7 @@ npm install
 npm test
 ```
 
-- [ ] Tất cả 8+ tests đều PASS ✅
+- [ ] Tất cả 22 tests (12 BE + 10 FE) đều PASS ✅
 - [ ] Không có warnings quan trọng
 - [ ] Coverage report được tạo trong `coverage/`
 
@@ -84,11 +84,14 @@ PASS  __tests__/auth.test.js
   Authentication Tests
     ✓ POST /api/user/login - Login successful
     ✓ POST /api/user/login - Login failed with invalid credentials
+    ✓ POST /api/user/login - Unknown email
 
 PASS  __tests__/order.test.js
   Order Management Tests
-    ✓ POST /api/order - Place order successfully
-    ✓ GET /api/order/my-orders - Get user orders
+    ✓ POST /api/orders - Place order successfully
+    ✓ GET /api/orders/my-orders - Get user orders
+    ✓ no token -> 401
+    ✓ invalid token -> 403
 
 PASS  __tests__/product.test.js
   Product API Tests (for Frontend Cart)
@@ -102,7 +105,7 @@ PASS  __tests__/search.test.js
     ✓ GET /api/product - Search products with filters
 
 Test Suites: 4 passed, 4 total
-Tests:       8 passed, 8 total
+Tests:       12 passed, 12 total
 Snapshots:   0 total
 Time:        X.XXXs
 ```

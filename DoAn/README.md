@@ -28,7 +28,7 @@
 👉 http://localhost:3000
 
 - Muốn sang trang quản trị viên(admin) thì dùng  http://localhost:8081/admin
-- Tài khoản admin: TK: admin@gmail.com MK: admin123456
+- Tài khoản admin: TK: admin@gmail.com MK: admin123 (đồng nhất với README gốc; cần đối chiếu với DB seed thực tế)
 
 ### ⚙️ Ghi chú
 - Trước khi build Docker, đảm bảo bạn đã cài Docker và Docker Compose.

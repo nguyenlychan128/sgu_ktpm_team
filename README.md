@@ -253,23 +253,25 @@ Frontend chạy tại: http://localhost:5173 (Vite dev server)
 
 ## 🧪 Testing
 
-Dự án đã được thiết lập **đầy đủ Unit Tests** với **18 test cases** (9 Backend + 9 Frontend).
+Dự án có **22 test cases** đang PASS (12 Backend + 10 Frontend). Số liệu coverage dưới đây là số thực tế từ `npm test -- --coverage`, không phải tỷ lệ pass được ghi tay. Ngưỡng tối thiểu đã được enforce trong `jest.config.js` / `vitest.config.js` và sẽ được nâng dần ở các sprint sau.
 
-### 📊 Test Coverage
+### 📊 Test Coverage (đo thực tế)
 
-| Component    | Test Cases | Coverage | Status         |
-| ------------ | ---------- | -------- | -------------- |
-| **Backend**  | 9          | 67%      | ⚠️ 3 failed    |
-| **Frontend** | 9          | 89%      | ⚠️ 1 failed    |
-| **Total**    | 18         | 78%      | 🔄 In progress |
+| Component    | Test Cases | Statements | Branches | Functions | Status |
+| ------------ | ---------- | ---------- | -------- | --------- | ------ |
+| **Backend**  | 12         | 43.27%     | 47.82%   | 26.08%    | ✅ pass |
+| **Frontend** | 10         | 2.85%*     | 40.98%   | 17.94%    | ✅ pass |
+| **Total**    | 22         | —          | —        | —         | ✅ pass |
+
+> *Frontend chỉ có unit test cho `CartContext` (96.51% statements tại file này), nên coverage toàn dự án còn thấp. Đây là baseline Sprint 1; component test và E2E sẽ được bổ sung ở các sprint sau.
 
 ### 🔙 Backend Tests
 
 **Test Suites:**
 
-- ✅ `auth.test.js` - Authentication (2 tests)
-- ⚠️ `order.test.js` - Order Management (2 tests)
-- ⚠️ `product.test.js` - Product API (3 tests)
+- ✅ `auth.test.js` - Authentication (3 tests: login success/fail, unknown email)
+- ✅ `order.test.js` - Order Management (4 tests: create, list, 401, 403)
+- ✅ `product.test.js` - Product API (3 tests)
 - ✅ `search.test.js` - Product Search (2 tests)
 
 **Chạy tests:**
@@ -291,11 +293,11 @@ npm run test:watch
 
 **Test Suite:**
 
-- `CartContext.test.jsx` - Shopping Cart (9 tests)
-  - ✅ Add to cart (2 tests)
+- `CartContext.test.jsx` - Shopping Cart (10 tests)
+  - ✅ Add to cart (3 tests, gồm regression test id string vs number)
   - ✅ Remove from cart (1 test)
   - ✅ Increase/Decrease quantity (3 tests)
-  - ⚠️ Clear cart (1 test)
+  - ✅ Clear cart (1 test)
   - ✅ localStorage persistence (2 tests)
 
 **Chạy tests:**
@@ -314,7 +316,7 @@ npm run test:ui
 
 - [Backend Testing Guide](DoAn/SGU_KTPM/Plant_BE/TESTING_README.md)
 - [Frontend Testing Guide](DoAn/SGU_KTPM/Plant_FE/TESTING_README.md)
-- [Test Cases Document](TEST_CASES.md)
+- [Test Design (Web)](DoAn_related/Nguyen/Test_Design_Web_Application.xlsx)
 - [Unit Test Summary](UNIT_TEST_SUMMARY.md)
 
 ---
@@ -328,7 +330,8 @@ Dự án sử dụng **GitHub Actions** để tự động hóa testing và depl
 ✅ **Automated Testing**
 
 - Chạy tự động mỗi khi push code
-- Test song song: Backend (Node 20.x) + Frontend
+- Test song song: Backend + Frontend trên Node 20.x
+- **Job chuyển đỏ và chặn merge khi test fail** (exit code không bị nuốt)
 - Generate coverage reports
 
 ✅ **Quality Assurance**
@@ -448,7 +451,7 @@ sgu_ktpm_team/
 │   └── Tuan/
 │
 ├── README.md                          # ⭐ File này
-├── TEST_CASES.md                      # Chi tiết test cases
+├── DoAn_related/Nguyen/Test_Design_Web_Application.xlsx  # Test design (nguồn)
 ├── UNIT_TEST_SUMMARY.md               # Tóm tắt unit tests
 ├── FINAL_COMPLETION.md                # Báo cáo hoàn thành
 ├── GITHUB_ACTIONS_SETUP.md            # Hướng dẫn CI/CD
@@ -476,10 +479,10 @@ sgu_ktpm_team/
 
 ### 🧪 Testing & Quality
 
-- ✅ 18 Unit test cases (Jest + Vitest)
+- ✅ 22 Unit/API test cases (Jest + Supertest + Vitest)
 - ✅ Mocking database và localStorage
-- ✅ Coverage reports (78% average)
-- ✅ CI/CD với GitHub Actions
+- ✅ Coverage reports + `coverageThreshold` (baseline, tăng dần)
+- ✅ CI/CD với GitHub Actions — **test fail → job đỏ → chặn merge**
 - ✅ Automated issue creation on test failure
 
 ---
@@ -567,7 +570,7 @@ npm test
 ### Project Docs
 
 - [UNIT_TEST_SUMMARY.md](UNIT_TEST_SUMMARY.md) - Tổng hợp unit tests
-- [TEST_CASES.md](TEST_CASES.md) - Chi tiết test cases
+- [Test_Design_Web_Application.xlsx](DoAn_related/Nguyen/Test_Design_Web_Application.xlsx) - Test design gốc
 - [GITHUB_ACTIONS_SETUP.md](GITHUB_ACTIONS_SETUP.md) - CI/CD setup
 - [CART_ARCHITECTURE.md](DoAn/SGU_KTPM/CART_ARCHITECTURE.md) - Cart architecture
 - [FINAL_COMPLETION.md](FINAL_COMPLETION.md) - Completion report

@@ -10,20 +10,20 @@
 
 ### Backend Tests (Plant_BE)
 
-✅ **9 test cases** covering 4 chức năng:
+✅ **12 test cases** covering 4 chức năng:
 
-- 🔐 **Authentication** (2 tests) - Login success/fail
-- 📦 **Order Management** (2 tests) - Create & list orders
+- 🔐 **Authentication** (3 tests) - Login success/fail, unknown email
+- 📦 **Order Management** (4 tests) - Create, list, 401, 403
 - 🛍️ **Product API** (3 tests) - Get products, get by ID, not found
 - 🔍 **Search** (2 tests) - Keyword & filter search
 
 ### Frontend Tests (Plant_FE)
 
-✅ **9 test cases** covering Cart functionality:
+✅ **10 test cases** covering Cart functionality:
 
-- 🛒 **Cart Context** (9 tests) - Add, remove, increase, decrease, clear, localStorage
+- 🛒 **Cart Context** (10 tests) - Add, remove, increase, decrease, clear, localStorage, id-type regression
 
-**📈 TỔNG: 18 TEST CASES**
+**📈 TỔNG: 22 TEST CASES**
 
 ---
 
@@ -35,8 +35,8 @@
 Plant_BE/
 ├── __tests__/
 │   ├── helpers/testHelper.js
-│   ├── auth.test.js              ✅ 2 tests
-│   ├── order.test.js             ✅ 2 tests
+│   ├── auth.test.js              ✅ 3 tests
+│   ├── order.test.js             ✅ 4 tests
 │   ├── product.test.js           ✅ 3 tests
 │   └── search.test.js            ✅ 2 tests
 ├── jest.config.js
@@ -52,7 +52,7 @@ Plant_BE/
 Plant_FE/
 ├── src/__tests__/
 │   ├── setup.js
-│   └── CartContext.test.jsx      ✅ 9 tests
+│   └── CartContext.test.jsx      ✅ 10 tests
 ├── vitest.config.js
 ├── package.json (updated)
 └── TESTING_README.md
@@ -63,7 +63,7 @@ Plant_FE/
 ```
 .github/workflows/
 └── test.yml
-    ├── test-backend job         ✅ Node 18.x & 20.x
+    ├── test-backend job         ✅ Node 20.x
     └── test-frontend job        ✅ Cart tests
 ```
 
@@ -117,11 +117,11 @@ git push origin Tuan
 
 | #   | Chức năng      | Backend                | Frontend                    | Total Tests  |
 | --- | -------------- | ---------------------- | --------------------------- | ------------ |
-| 1   | **Phân quyền** | ✅ auth.test.js (2)    | -                           | 2            |
-| 2   | **Đơn hàng**   | ✅ order.test.js (2)   | -                           | 2            |
-| 3   | **Giỏ hàng**   | ✅ product.test.js (3) | ✅ CartContext.test.jsx (9) | 12           |
-| 4   | **Tìm kiếm**   | ✅ search.test.js (2)  | -                           | 2            |
-|     | **TOTAL**      | **9 tests**            | **9 tests**                 | **18 tests** |
+| 1   | **Phân quyền** | ✅ auth.test.js (3)    | -                            | 3            |
+| 2   | **Đơn hàng**   | ✅ order.test.js (4)   | -                            | 4            |
+| 3   | **Giỏ hàng**   | ✅ product.test.js (3) | ✅ CartContext.test.jsx (10) | 13           |
+| 4   | **Tìm kiếm**   | ✅ search.test.js (2)  | -                            | 2            |
+|     | **TOTAL**      | **12 tests**           | **10 tests**                 | **22 tests** |
 
 ---
 
@@ -212,14 +212,14 @@ git push origin Tuan
 - Auto test on every push
 - Auto create issues on failure
 - Coverage reports
-- Multi-version testing (Node 18 & 20)
+- CI trên Node 20.x (một phiên bản, đúng với workflow)
 
 ---
 
 ## 🎯 Checklist cuối cùng
 
-- [x] Backend tests created (9 cases)
-- [x] Frontend tests created (8 cases)
+- [x] Backend tests created (12 cases)
+- [x] Frontend tests created (10 cases)
 - [x] GitHub Actions workflow configured
 - [x] Auto issue creation on failure
 - [x] Documentation complete
@@ -293,11 +293,11 @@ npm test -- --run
 
 ### ✅ Đã hoàn thành:
 
-- **17 unit tests** cho 4 chức năng chính
+- **22 unit/API tests** cho 4 chức năng chính (12 BE + 10 FE)
 - **Backend & Frontend** testing
 - **GitHub Actions CI/CD** với auto issue creation
 - **Documentation đầy đủ** (6 files)
-- **Ready for production deployment**
+- **Sẵn sàng cho vòng review/sprint tiếp theo** (component test & E2E chưa có)
 
 ### 🚀 Sẵn sàng:
 
