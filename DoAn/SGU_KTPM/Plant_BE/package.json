@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node index.js",
     "test": "jest --coverage --detectOpenHandles",
-    "test:watch": "jest --watch"
+    "test:watch": "jest --watch",
+    "test:perf": "node perf/load-search.js"
   },
   "author": "",
   "license": "ISC",
