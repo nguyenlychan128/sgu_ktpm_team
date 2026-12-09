@@ -6,7 +6,7 @@ Frontend tests tập trung vào **Cart Context** - chức năng quản lý giỏ
 
 ### 🛒 Cart Context Tests (`CartContext.test.jsx`)
 
-**9 test cases** bao phủ toàn bộ chức năng giỏ hàng:
+**10 test cases** bao phủ chức năng giỏ hàng:
 
 1. **addToCart - Thêm sản phẩm mới**
 
@@ -51,6 +51,10 @@ Frontend tests tập trung vào **Cart Context** - chức năng quản lý giỏ
 9. **localStorage persistence - Load**
    - Test load cart từ localStorage khi khởi tạo
    - Verify state được restore đúng
+
+10. **addToCart - Regression id string vs number**
+    - Test gộp item khi localStorage lưu id dạng string và API trả id dạng number
+    - Verify không tạo dòng trùng sản phẩm
 
 ---
 
@@ -276,12 +280,9 @@ global.localStorage = localStorageMock;
 
 ## 📈 Coverage Goals
 
-Current coverage targets:
+Mục tiêu dài hạn: Statements > 80%, Branches > 75%, Functions > 80%, Lines > 80%.
 
-- **Statements:** > 80%
-- **Branches:** > 75%
-- **Functions:** > 80%
-- **Lines:** > 80%
+**Baseline Sprint 1 (đang enforce trong `vitest.config.js`):** Statements ≥ 2%, Branches ≥ 40%, Functions ≥ 17%, Lines ≥ 2%. Con số toàn dự án thấp vì mới chỉ có unit test cho `CartContext` (96.51% statements tại file này). Nâng ngưỡng khi thêm component test và E2E.
 
 View coverage report:
 

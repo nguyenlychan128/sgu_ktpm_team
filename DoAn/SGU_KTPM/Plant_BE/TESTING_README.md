@@ -9,7 +9,7 @@ Dự án này đã được thiết lập với unit tests cho 4 chức năng ch
 3. **Product API (Sản phẩm cho giỏ hàng FE)** - `product.test.js`
 4. **Search (Tìm kiếm)** - `search.test.js`
 
-Mỗi chức năng có **2 test cases** như yêu cầu.
+Tổng cộng **12 test cases**: auth 3, order 4, product 3, search 2. Các test order dùng path `/api/orders` giống production (`index.js`).
 
 > **Lưu ý về Giỏ hàng:** Giỏ hàng được quản lý hoàn toàn ở Frontend (localStorage/CartContext).
 > Backend chỉ cung cấp API sản phẩm để FE sử dụng cho chức năng giỏ hàng.
@@ -28,7 +28,10 @@ npm install
 Đảm bảo file `.env` có các biến sau:
 
 ```env
-JWT_SECRET=secretkey
+JWT_SECRET=your_local_secret
+
+# Trong môi trường test, JWT_SECRET được set bởi __tests__/setup.js
+# nên test chạy được ngay cả khi không có file .env.
 ```
 
 ## 🧪 Chạy Tests
@@ -99,7 +102,7 @@ Workflow GitHub Actions đã được cấu hình trong `.github/workflows/test.
 
 2. **Test với nhiều phiên bản Node.js**:
 
-   - Node.js 18.x
+   - Node.js 20.x
    - Node.js 20.x
 
 3. **Tự động tạo GitHub Issue** khi test fail:

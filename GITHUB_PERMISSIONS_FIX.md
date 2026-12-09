@@ -188,7 +188,7 @@ Sau khi setup đúng, workflow sẽ hoạt động như sau:
              ▼
 ┌─────────────────────────────────┐
 │  GitHub Actions Trigger         │
-│  - test-backend (Node 18 & 20)  │
+│  - test-backend (Node 20.x)     │
 │  - test-frontend (Cart tests)   │
 └────────────┬────────────────────┘
              │

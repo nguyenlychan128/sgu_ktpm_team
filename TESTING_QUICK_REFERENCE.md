@@ -4,7 +4,7 @@
 
 Dự án đã được thiết lập với **unit tests hoàn chỉnh** và **GitHub Actions CI/CD** tự động.
 
-### ✅ 4 Chức năng đã test (8+ test cases)
+### ✅ 4 Chức năng đã test (22 test cases: 12 BE + 10 FE)
 
 | #   | Chức năng     | File              | Tests                 |
 | --- | ------------- | ----------------- | --------------------- |
@@ -16,7 +16,7 @@ Dự án đã được thiết lập với **unit tests hoàn chỉnh** và **Gi
 ### 🤖 GitHub Actions Features
 
 - ✅ Auto run tests on push/PR
-- ✅ Test on Node.js 18.x & 20.x
+- ✅ Test trên Node.js 20.x
 - ✅ **Auto create GitHub Issue** when tests fail
 - ✅ Coverage reports
 - ✅ Prevent merge if tests fail
@@ -48,4 +48,4 @@ Chi tiết: [CART_ARCHITECTURE.md](DoAn/SGU_KTPM/CART_ARCHITECTURE.md)
 
 ---
 
-**🎉 All tests passing! Ready for production!**
+**🎉 22/22 test cases PASS. Coverage = baseline Sprint 1; tiếp tục bổ sung component test & E2E.**
