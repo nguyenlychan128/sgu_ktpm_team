@@ -95,6 +95,32 @@ describe('Phân quyền - Order', () => {
     expect(res.status).toBe(400);
   });
 
+  // State-transition / boundary: chỉ đúng 5 trạng thái, case-sensitive,
+  // không chấp nhận rỗng / null / undefined / khoảng trắng.
+  it.each(['Pending', 'Confirm', 'Delivering', 'Delivered', 'Cancel'])(
+    'trạng thái hợp lệ %s -> 200 cho admin',
+    async (status) => {
+      orderModel.updateStatus.mockResolvedValue(true);
+      const res = await request(app)
+        .put('/api/orders/update-status/1')
+        .set(...auth(adminToken))
+        .send({ status });
+      expect(res.status).toBe(200);
+    }
+  );
+
+  it.each(['pending', 'PENDING', 'Pending ', '', null, undefined, 'PendingX', 'Cancelled'])(
+    'trạng thái không hợp lệ %p -> 400',
+    async (status) => {
+      const res = await request(app)
+        .put('/api/orders/update-status/1')
+        .set(...auth(adminToken))
+        .send({ status });
+      expect(res.status).toBe(400);
+      expect(orderModel.updateStatus).not.toHaveBeenCalled();
+    }
+  );
+
   it('user xem chi tiết đơn hàng của mình -> 200', async () => {
     orderModel.getOrderOwner.mockResolvedValue({ UserID: 1 });
     orderModel.getOrderDetail.mockResolvedValue([]);

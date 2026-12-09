@@ -28,6 +28,9 @@ export function CartProvider({ children }) {
   }, [cart]);
 
   const addToCart = (product, quantity = 1, replace = false) => {
+    // Boundary: số lượng phải là số nguyên >= 1; số âm/0/NaN/Infinity → 1.
+    const n = Number(quantity);
+    const safeQuantity = Number.isFinite(n) ? Math.max(1, Math.floor(n)) : 1;
     setCart((prevCart) => {
       // tìm sản phẩm đã có chưa
       const index = prevCart.findIndex((item) => Number(item.id) === Number(product.id));
@@ -39,13 +42,13 @@ export function CartProvider({ children }) {
         // chi tiết sản phẩm trả id dạng number (hoặc ngược lại).
         return prevCart.map((item, i) =>
           i === index
-            ? { ...item, quantity: replace ? quantity : item.quantity + quantity }
+            ? { ...item, quantity: replace ? safeQuantity : item.quantity + safeQuantity }
             : item
         );
       } else {
         // nếu chưa có -> thêm sản phẩm mới
         // console.log("Đã thêm sản phẩm");
-        return [...prevCart, { ...product, quantity }];
+        return [...prevCart, { ...product, quantity: safeQuantity }];
       }
     });
   };
