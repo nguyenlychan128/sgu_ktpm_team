@@ -95,6 +95,48 @@ describe('Cart Context Tests (Frontend Giỏ hàng)', () => {
     });
   });
 
+  describe('Boundary - số lượng không hợp lệ', () => {
+    const mockProduct = { id: 1, name: 'Product 1', price: 100000 };
+
+    it.each([
+      [0, 1],
+      [-3, 1],
+      [1.9, 1],
+      [NaN, 1],
+      [Infinity, 1],
+      ['abc', 1],
+      [5, 5]
+    ])('addToCart với quantity=%p → quantity %p', (input, expected) => {
+      const wrapper = ({ children }) => <CartProvider>{children}</CartProvider>;
+      const { result } = renderHook(() => useCart(), { wrapper });
+
+      act(() => {
+        result.current.addToCart(mockProduct, input);
+      });
+
+      expect(result.current.cart[0].quantity).toBe(expected);
+    });
+
+    it('addToCart sản phẩm đã có với quantity âm không làm giảm số lượng', () => {
+      const wrapper = ({ children }) => <CartProvider>{children}</CartProvider>;
+      const { result } = renderHook(() => useCart(), { wrapper });
+
+      act(() => result.current.addToCart(mockProduct, 3));
+      act(() => result.current.addToCart(mockProduct, -1));
+
+      expect(result.current.cart[0].quantity).toBe(4); // 3 + max(1, -1)=1
+    });
+
+    it('decreaseQty khi quantity = 1 → xoá, không bao giờ để số lượng âm', () => {
+      const wrapper = ({ children }) => <CartProvider>{children}</CartProvider>;
+      const { result } = renderHook(() => useCart(), { wrapper });
+
+      act(() => result.current.addToCart(mockProduct, 1));
+      act(() => result.current.decreaseQty(1));
+      expect(result.current.cart).toHaveLength(0);
+    });
+  });
+
   describe('removeFromCart - Xóa sản phẩm khỏi giỏ hàng', () => {
     it('should remove product from cart successfully', () => {
       const wrapper = ({ children }) => <CartProvider>{children}</CartProvider>;
