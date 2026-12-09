@@ -25,6 +25,10 @@ test-results/
 playwright-report/
 playwright/.cache/
 
+# Stryker
+.stryker-tmp/
+reports/mutation/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
