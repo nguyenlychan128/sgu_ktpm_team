@@ -9,9 +9,15 @@ export function CartProvider({ children }) {
     return savedCart ? JSON.parse(savedCart) : [];
   });
 
-  // mỗi khi cart thay đổi → lưu vào localStorage
+  // Một nguồn duy nhất cho localStorage: effect này chịu trách nhiệm lưu/xoá.
+  // clearCart() chỉ cập nhật state; nếu gọi removeItem() ở clearCart() thì
+  // effect sẽ ghi lại "[]" ngay sau đó và khoá localStorage không bao giờ rỗng.
   useEffect(() => {
-    localStorage.setItem("cart", JSON.stringify(cart));
+    if (cart.length === 0) {
+      localStorage.removeItem("cart");
+    } else {
+      localStorage.setItem("cart", JSON.stringify(cart));
+    }
   }, [cart]);
 
   const addToCart = (product, quantity = 1, replace = false) => {
@@ -21,10 +27,14 @@ export function CartProvider({ children }) {
       // console.log(product);
 
       if (index !== -1) {
-        // console.log("Sản phẩm đã tồn tại trong giỏ hàng")
-        // nếu có rồi -> ghi đè số lượng
-        return prevCart.map(item =>
-        item.id === product.id ? { ...item, quantity: replace ? quantity : item.quantity + quantity } : item);
+        // Cập nhật đúng phần tử đã tìm thấy ở bước trên. So sánh lại bằng
+        // item.id === product.id ở đây sẽ hỏng khi FE lưu id dạng string và
+        // chi tiết sản phẩm trả id dạng number (hoặc ngược lại).
+        return prevCart.map((item, i) =>
+          i === index
+            ? { ...item, quantity: replace ? quantity : item.quantity + quantity }
+            : item
+        );
       } else {
         // nếu chưa có -> thêm sản phẩm mới
         // console.log("Đã thêm sản phẩm");
@@ -62,8 +72,8 @@ export function CartProvider({ children }) {
   };
 
   const clearCart = () => {
-    setCart([]);                // reset state
-    localStorage.removeItem("cart"); // xóa trong localStorage
+    // Effect ở trên sẽ removeItem("cart") khi state rỗng.
+    setCart([]);
   };
 
 
