@@ -20,8 +20,8 @@ Mục đích: **mỗi tiêu chí trong test design phải map được sang ít 
 | TDW-03 | Từ khóa **rỗng** → không thực hiện lọc keyword | UT + API | UT-SEARCH-02; API-SEARCH-01 | `search.test.js`, `product.test.js` | ✅ |
 | TDW-04 | Hiển thị đúng tên, hình ảnh | Component | COMP-SHOP-01 | `Plant_FE/__tests__/Cart.test.jsx` (không phải Shop) | 🟡 Shop chưa component test |
 | TDW-05 | Thông báo "Không tìm thấy sản phẩm" | Component | — | — | 🔴 |
-| TDW-06 | Hiệu năng: response **< 3s** | PERF | PERF-SEARCH-01 | `tests/perf/` (PR Sprint 3) | ⏳ |
-| TDW-07 | Dữ liệu lớn: tìm kiếm liên tục không treo/lỗi | PERF + E2E | PERF-SEARCH-02 | `tests/perf/` | ⏳ |
+| TDW-06 | Hiệu năng: response **< 3s** | PERF | PERF-SEARCH-01 | `Plant_BE/perf/load-search.js` | ✅ kịch bản + ngưỡng; đo trên server+DB thật |
+| TDW-07 | Dữ liệu lớn: tìm kiếm liên tục không treo/lỗi | PERF + E2E | PERF-SEARCH-02 | `Plant_BE/perf/load-search.js` | 🟡 concurrency; chưa đo dữ liệu lớn thật |
 
 ## 2. Giỏ hàng
 
@@ -30,7 +30,7 @@ Mục đích: **mỗi tiêu chí trong test design phải map được sang ít 
 | TDW-08 | Thêm sản phẩm thành công | UT + COMP | UT-CART-01; COMP-CART-01 | `CartContext.test.jsx`, `Cart.test.jsx` | ✅ |
 | TDW-09 | Sản phẩm trùng → tăng số lượng | UT | UT-CART-02; UT-CART-REG-01 | `CartContext.test.jsx` | ✅ |
 | TDW-10 | Số lượng hợp lệ → cập nhật đúng | UT + COMP | UT-CART-03; UT-CART-04; COMP-CART-03 | `CartContext.test.jsx`, `Cart.test.jsx` | ✅ |
-| TDW-11 | Số lượng không hợp lệ (số âm/0) → không cho nhập số âm | UT + COMP | UT-CART-NEG-* (PR 11) | `CartContext.test.jsx` | ⏳ |
+| TDW-11 | Số lượng không hợp lệ (số âm/0) → không cho nhập số âm | UT + COMP | UT-CART-BOUNDARY-* | `CartContext.test.jsx` | ✅ |
 | TDW-12 | Xóa một sản phẩm khỏi giỏ | UT + COMP | UT-CART-05; COMP-CART-03; COMP-CART-04 | `CartContext.test.jsx`, `Cart.test.jsx` | ✅ |
 | TDW-13 | Hiển thị đúng danh sách và tổng tiền | COMP | COMP-CART-02 | `Cart.test.jsx` | ✅ |
 | TDW-14 | Lưu trữ lưu đúng dữ liệu giỏ hàng | UT | UT-CART-08 | `CartContext.test.jsx` | ✅ |
@@ -41,13 +41,13 @@ Mục đích: **mỗi tiêu chí trong test design phải map được sang ít 
 | ID | Tiêu chí kiểm thử | Loại test | Mã test | File | Trạng thái |
 |----|-------------------|-----------|---------|------|-----------|
 | TDW-16 | Tạo đơn khi nhập đúng | API + COMP | API-ORDER-01; COMP-CHECKOUT-03 | `order.test.js`, `Checkout.test.jsx` | ✅ |
-| TDW-17 | Thất bại / nhập sai → báo lỗi | COMP + API | COMP-CHECKOUT-02; API-ORDER-NEG-* (PR 11) | `Checkout.test.jsx`, `order.test.js` | 🟡 component validation; BE negative PR 11 |
+| TDW-17 | Thất bại / nhập sai → báo lỗi | COMP + API | COMP-CHECKOUT-02; COMP-CHECKOUT-VALIDATION-*; API-ORDER-NEG-* | `Checkout.test.jsx`, `Checkout.validation.test.jsx`, `order.test.js` | ✅ |
 | TDW-18 | Xác nhận: thông báo sau khi đặt thành công | COMP | COMP-CHECKOUT-03 | `Checkout.test.jsx` | ✅ |
 | TDW-19 | Lưu đơn hàng tổng quát + chi tiết | API | API-ORDER-01 (createOrder/addOrderDetail called) | `order.test.js` | 🟡 verify call, chưa DB thật |
 | TDW-20 | Chi tiết đơn: đúng sản phẩm, giá | API + COMP | COMP-ORDER-04 | `order.test.js`, `Order.test.jsx` | 🟡 |
-| TDW-21 | Xem các đơn hàng (đã đăng nhập) | API + COMP + E2E | API-ORDER-02; COMP-ORDER-01; E2E-01 | `order.test.js`, `Order.test.jsx`, `tests/e2e` | ✅ + E2E ⏳ |
-| TDW-22 | Truy cập khi **chưa đăng nhập** → chặn / buộc login | API | API-ORDER-401; API-ORDER-403; COMP-CHECKOUT-01; E2E-GUARD | `order.test.js`, `Checkout.test.jsx`, `tests/e2e` | ✅ + E2E ⏳ |
-| TDW-23 | Huỷ đơn hàng (user Cancel đơn của mình) | API + COMP | API-AUTHZ-*; COMP-ORDER-* (PR 11) | `authz.test.js`, `Order.test.jsx` | 🟡 BE authz tested; COMP cancel PR 11 |
+| TDW-21 | Xem các đơn hàng (đã đăng nhập) | API + COMP + E2E | API-ORDER-02; COMP-ORDER-01; E2E-01 | `order.test.js`, `Order.test.jsx`, `tests/e2e/customer-checkout.spec.js`, `Order` E2E component | ✅ + E2E (khách mua hàng; xem chi tiết component) |
+| TDW-22 | Truy cập khi **chưa đăng nhập** → chặn / buộc login | API + E2E | API-ORDER-401; API-ORDER-403; COMP-CHECKOUT-01; E2E-GUARD | `order.test.js`, `Checkout.test.jsx`, `tests/e2e/customer-checkout.spec.js` | ✅ |
+| TDW-23 | Huỷ đơn hàng (user Cancel đơn của mình) | API + COMP | API-AUTHZ-* | `authz.test.js`, `Order.test.jsx` | ✅ BE authz; component hiển thị nút Cancel cho Pending |
 
 ## 4. Phân quyền
 
@@ -56,10 +56,10 @@ Mục đích: **mỗi tiêu chí trong test design phải map được sang ít 
 | TDW-24 | Đăng nhập đúng quyền | API | API-AUTH-01; API-AUTHZ-role | `auth.test.js`, `authz.test.js` | ✅ |
 | TDW-25 | Không quyền → chặn truy cập trái phép | API | API-AUTHZ-401; API-AUTHZ-403 | `authz.test.js` | ✅ |
 | TDW-26 | Ẩn/hiện menu theo quyền | Component | — | — | 🔴 |
-| TDW-27 | Admin CRUD sản phẩm | API + Component + E2E | API-AUTHZ-product; E2E-ADMIN (Sprint 3) | `authz.test.js`, `tests/e2e` | 🟡 + E2E ⏳ |
+| TDW-27 | Admin CRUD sản phẩm | API + E2E | API-AUTHZ-product; E2E-ADMIN | `authz.test.js`, `tests/e2e/admin-crud.spec.js`, `ProductAdmin`, `AddProduct`, `EditProduct` | 🟡 E2E thêm sản phẩm; edit/delete chưa E2E |
 | TDW-28 | Admin quản lý đơn / tồn kho / user | API | API-AUTHZ-order; API-AUTHZ-inventory; API-AUTHZ-user | `authz.test.js` | 🟡 authz, chưa nghiệp vụ chi tiết |
-| TDW-29 | Register: email đã tồn tại, sai email, sai dữ liệu (PR 11) | API + COMP | API-AUTH-REG-*; COMP-REGISTER-* | `auth.test.js`, `Register.test.jsx` | ⏳ |
-| TDW-30 | Order status state machine: chuyển hợp lệ/không hợp lệ (PR 11) | API | API-ORDER-STATUS-* | `order.test.js` | ⏳ |
+| TDW-29 | Register: sai email/sai dữ liệu; email đã tồn tại; thành công | API + COMP | COMP-REGISTER-*; API-REGISTER-*; API-AUTH-REG-DUP-* | `Register.test.jsx`, `auth.test.js` | ✅ API register + component; E2E register chưa có |
+| TDW-30 | Order status state machine: chuyển hợp lệ/không hợp lệ | API | API-ORDER-STATUS-* | `authz.test.js` | ✅ trạng thái hợp lệ/không hợp lệ; chuyển legal transition chưa ràng buộc |
 
 ## 5. Checkout frontend validation
 

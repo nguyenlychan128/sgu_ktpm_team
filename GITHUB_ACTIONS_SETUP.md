@@ -21,7 +21,7 @@ File workflow đã được cấu hình sử dụng `${{ secrets.GITHUB_TOKEN }}
 
 ### Bước 3: Test Workflow
 
-1. Push code lên branch `Tuan`, `main`, hoặc `develop`
+1. Push code lên branch `Tuan`, `main`, hoặc `Dev`
 2. Vào tab **Actions**
 3. Chờ workflow chạy xong
 4. Kiểm tra kết quả

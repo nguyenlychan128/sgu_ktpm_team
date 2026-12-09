@@ -96,8 +96,8 @@ Workflow GitHub Actions đã được cấu hình trong `.github/workflows/test.
 
 1. **Tự động chạy** khi:
 
-   - Push code lên branches: `main`, `develop`, `Tuan`
-   - Tạo Pull Request vào `main` hoặc `develop`
+   - Push code lên branches: `main`, `Dev`, `Tuan`
+   - Tạo Pull Request vào `main` hoặc `Dev`
    - Chạy thủ công (workflow_dispatch)
 
 2. **Test với nhiều phiên bản Node.js**:
