@@ -16,7 +16,16 @@ export default defineConfig({
         'src/__tests__/',
         '*.config.js',
         'dist/'
-      ]
+      ],
+      // Sprint 1 baseline: only CartContext is unit-tested so far, hence the
+      // low global floor (CartContext itself is at ~96% statements).
+      // Raise these numbers as component/E2E tests are added in Sprint 2-3.
+      thresholds: {
+        statements: 2,
+        branches: 40,
+        functions: 17,
+        lines: 2
+      }
     }
   }
 });
