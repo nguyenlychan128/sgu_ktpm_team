@@ -1,3 +1,4 @@
+import { customerFetch } from "../services/api";
 import Header from "../components/Header"
 import Footer from "../components/Footer"
 import Pagination from "../components/MainContent/Pagination";
@@ -23,7 +24,7 @@ export default function Order(){
                     page: currentPage,
                     limit,
                 });
-                const res = await fetch(`${apiUrl}/orders/my-orders?${params}`, {
+                const res = await customerFetch(`${apiUrl}/orders/my-orders?${params}`, {
                     method: "GET",
                     headers: {
                         "Content-Type": "application/json",
@@ -47,7 +48,7 @@ export default function Order(){
         }, [statusOrder, currentPage]);
 
         const handleCancel = (orderId, newStatus = "Cancel") => {
-            fetch(`${apiUrl}/orders/update-status/${orderId}`, {
+            customerFetch(`${apiUrl}/orders/update-status/${orderId}`, {
                 method: "PUT",
                 headers: {
                     "ngrok-skip-browser-warning": "true",
@@ -79,7 +80,7 @@ export default function Order(){
 
         const getOrderDetail = async (orderId) => {
         try {
-            const res = await fetch(`${apiUrl}/orders/order-detail/${orderId}`, {
+            const res = await customerFetch(`${apiUrl}/orders/order-detail/${orderId}`, {
             method: "GET",
             headers: {
                 "Content-Type": "application/json",

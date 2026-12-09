@@ -1,3 +1,4 @@
+import { adminFetch } from "../../services/api";
 import HeaderAdmin from "../../components/AdminComponent/HeaderAdmin";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
@@ -19,7 +20,7 @@ export default function ProductAdmin(){
                 page: currentPage,
                 limit,
             });
-            const res = await fetch(`${apiUrl}/product/all?${params}`,{headers: {
+            const res = await adminFetch(`${apiUrl}/product/all?${params}`,{headers: {
                 "ngrok-skip-browser-warning": "true",
             },});
 
@@ -44,13 +45,13 @@ export default function ProductAdmin(){
             let res;
             if (isBuy === false) {
             // Nếu chưa bán -> xóa khỏi DB
-            res = await fetch(`${apiUrl}/product/${pId}`, {
+            res = await adminFetch(`${apiUrl}/product/${pId}`, {
                 method: "DELETE",
                 headers: { "ngrok-skip-browser-warning": "true" },
             });
             } else {
             // Nếu đã bán -> set isDelete = 1
-            res = await fetch(`${apiUrl}/product/${pId}/soft`, {
+            res = await adminFetch(`${apiUrl}/product/${pId}/soft`, {
                 method: "PUT",
                 headers: { "Content-Type": "application/json" },
             });

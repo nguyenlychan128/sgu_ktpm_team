@@ -1,3 +1,4 @@
+import { adminFetch } from "../../services/api";
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import HeaderAdmin from "../../components/AdminComponent/HeaderAdmin";
@@ -22,7 +23,7 @@ export default function EditProduct() {
 
   // Load product detail
   useEffect(() => {
-    fetch(`${apiUrl}/product/${id}`)
+    adminFetch(`${apiUrl}/product/${id}`)
       .then((res) => res.json())
       .then((data) => {
         setForm({
@@ -41,7 +42,7 @@ export default function EditProduct() {
 
   // Load categories
   useEffect(() => {
-    fetch(`${apiUrl}/category`)
+    adminFetch(`${apiUrl}/category`)
       .then((res) => res.json())
       .then((data) => setCategories(data))
       .catch((err) => console.error(err));
@@ -85,7 +86,7 @@ export default function EditProduct() {
 
     // Gửi PUT để update sản phẩm
     try {
-      await fetch(`${apiUrl}/product/${id}`, {
+      await adminFetch(`${apiUrl}/product/${id}`, {
         method: "PUT",
         body: formData,
       });
