@@ -7,6 +7,11 @@ on:
     branches: [main, develop]
   workflow_dispatch:
 
+# github-script needs write access to open/update failure issues.
+permissions:
+  contents: read
+  issues: write
+
 jobs:
   test-backend:
     name: Backend Tests (Node.js 20.x)
@@ -33,20 +38,18 @@ jobs:
         run: |
           echo "🧪 Running Backend Unit Tests..."
           echo "=================================="
-          npm test -- --verbose || TEST_EXIT_CODE=$?
-          if [ ! -z "$TEST_EXIT_CODE" ] && [ "$TEST_EXIT_CODE" != "0" ]; then
-            echo "TEST_FAILED=true" >> $GITHUB_ENV
-          fi
+          # Do NOT swallow the exit code: a failing test must fail this step,
+          # fail the job and block the pull request.
+          npm test -- --verbose
           echo "=================================="
-          echo "✅ Test execution finished"
 
       - name: Display Test Results
         if: always()
         run: |
           echo ""
           echo "📊 Backend Test Execution Complete"
-          if [ "${{ env.TEST_FAILED }}" == "true" ]; then
-            echo "❌ Status: Some tests FAILED"
+          if [ "${{ steps.test.outcome }}" = "failure" ]; then
+            echo "❌ Status: Some tests FAILED - this job is red on purpose"
           else
             echo "✅ Status: All tests PASSED"
           fi
@@ -61,7 +64,7 @@ jobs:
           retention-days: 7
 
       - name: Create issue on test failure
-        if: env.TEST_FAILED == 'true'
+        if: always() && steps.test.outcome == 'failure'
         uses: actions/github-script@v7
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -137,8 +140,7 @@ jobs:
                 repo: context.repo.repo,
                 title: title,
                 body: body,
-                labels: ['bug', 'automated-test-failure', 'backend', 'ci/cd'],
-                assignees: [context.actor]
+                labels: ['bug', 'automated-test-failure', 'backend', 'ci/cd']
               });
               
               console.log(`Created issue #${newIssue.data.number}`);
@@ -208,20 +210,17 @@ jobs:
         run: |
           echo "🧪 Running Frontend Cart Tests..."
           echo "====================================="
-          npm test || FE_TEST_EXIT_CODE=$?
-          if [ ! -z "$FE_TEST_EXIT_CODE" ] && [ "$FE_TEST_EXIT_CODE" != "0" ]; then
-            echo "FE_TEST_FAILED=true" >> $GITHUB_ENV
-          fi
+          # Same rule as backend: never swallow a non-zero exit code.
+          npm test
           echo "====================================="
-          echo "✅ Test execution finished"
 
       - name: Display Frontend Test Results
         if: always()
         run: |
           echo ""
           echo "📊 Frontend Test Execution Complete"
-          if [ "${{ env.FE_TEST_FAILED }}" == "true" ]; then
-            echo "❌ Status: Some Cart tests FAILED"
+          if [ "${{ steps.test-fe.outcome }}" = "failure" ]; then
+            echo "❌ Status: Some Cart tests FAILED - this job is red on purpose"
           else
             echo "✅ Status: All Cart tests PASSED"
           fi
@@ -236,7 +235,7 @@ jobs:
           retention-days: 7
 
       - name: Create issue on frontend test failure
-        if: env.FE_TEST_FAILED == 'true'
+        if: always() && steps.test-fe.outcome == 'failure'
         uses: actions/github-script@v7
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -316,8 +315,7 @@ jobs:
                 repo: context.repo.repo,
                 title: title,
                 body: body,
-                labels: ['bug', 'automated-test-failure', 'frontend', 'cart'],
-                assignees: [context.actor]
+                labels: ['bug', 'automated-test-failure', 'frontend', 'cart']
               });
               
               console.log(`Created frontend test issue #${newIssue.data.number}`);
