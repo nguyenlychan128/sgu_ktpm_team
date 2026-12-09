@@ -71,6 +71,12 @@ exports.updateStatus = async (id, status) => {
   return { success: true };
 }
 
+// Lấy chủ sở hữu đơn hàng (kiểm tra phân quyền)
+exports.getOrderOwner = async (orderId) => {
+  const result = await mssql.query`SELECT UserID FROM Orders WHERE OrderID = ${orderId}`;
+  return result.recordset[0];
+};
+
 // lấy chi tiết order
 exports.getOrderDetail = async (orderId) => {
   // console.log(orderId);

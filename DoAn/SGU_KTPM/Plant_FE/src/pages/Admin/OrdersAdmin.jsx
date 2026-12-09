@@ -1,3 +1,4 @@
+import { adminFetch } from "../../services/api";
 import AdminSidebar from "../../components/AdminComponent/AdminSidebar"
 import HeaderAdmin from "../../components/AdminComponent/HeaderAdmin"
 import Pagination from "../../components/MainContent/Pagination";
@@ -12,7 +13,7 @@ export default function OrdersAdmin(){
     const [currentPage, setCurrentPage] = useState(1);
     const productsPerPage = 5;
     useEffect(() => {
-            fetch(`${apiUrl}/orders/all-orders`,{
+            adminFetch(`${apiUrl}/orders/all-orders`,{
                 method: "GET",
                 headers: {
                 "ngrok-skip-browser-warning": "true"
@@ -41,7 +42,7 @@ export default function OrdersAdmin(){
     };
 
     const handleStatusChange = (orderId, newStatus) => {
-        fetch(`${apiUrl}/orders/update-status/${orderId}`, {
+        adminFetch(`${apiUrl}/orders/update-status/${orderId}`, {
             method: "PUT",
             headers: {
                 "ngrok-skip-browser-warning": "true",
@@ -66,7 +67,7 @@ export default function OrdersAdmin(){
 
     const getOrderDetail = async (orderId) => {
         try {
-            const res = await fetch(`${apiUrl}/orders/order-detail/${orderId}`, {
+            const res = await adminFetch(`${apiUrl}/orders/order-detail/${orderId}`, {
             method: "GET",
             headers: {
                 "Content-Type": "application/json",

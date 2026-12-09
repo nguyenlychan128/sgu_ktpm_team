@@ -87,6 +87,19 @@ exports.updateStatus = async (req, res) => {
       return res.status(400).json({ msg: "Invalid status value" });
     }
 
+    // Phân quyền: admin đổi mọi trạng thái; user thường chỉ được huỷ đơn hàng
+    // của chính mình. Không chỉ dựa vào việc route mở cho 'User'.
+    const isAdmin = req.user && req.user.role === 'Admin';
+    if (!isAdmin) {
+      if (status !== 'Cancel') {
+        return res.status(403).json({ msg: "Forbidden: you can only cancel your own orders" });
+      }
+      const owner = await orderModel.getOrderOwner(id);
+      if (!owner || Number(owner.UserID) !== Number(req.user.id)) {
+        return res.status(403).json({ msg: "Forbidden: not your order" });
+      }
+    }
+
     await orderModel.updateStatus(id, status);
     res.json({ msg: "Order status updated successfully" });
   } catch (err) {
@@ -96,11 +109,18 @@ exports.updateStatus = async (req, res) => {
 
 exports.getOrderDetail = async (req, res) => {
   try {
-    // console.log(req.params)
     const { orderId } = req.params; // lấy OrderID từ URL
-    // console.log(orderId);
-    const orderDetail = await orderModel.getOrderDetail(orderId);
 
+    // Phân quyền: user thường chỉ được xem chi tiết đơn hàng của chính mình.
+    const isAdmin = req.user && req.user.role === 'Admin';
+    if (!isAdmin) {
+      const owner = await orderModel.getOrderOwner(orderId);
+      if (!owner || Number(owner.UserID) !== Number(req.user.id)) {
+        return res.status(403).json({ msg: "Forbidden: not your order" });
+      }
+    }
+
+    const orderDetail = await orderModel.getOrderDetail(orderId);
     res.json(orderDetail);
   } catch (err) {
     res.status(500).json({ msg: "Server error", error: err.message });

@@ -1,3 +1,4 @@
+import { adminFetch } from "../../services/api";
 import HeaderAdmin from "../../components/AdminComponent/HeaderAdmin";
 import Pagination from "../../components/MainContent/Pagination";
 import AdminSidebar from "../../components/AdminComponent/AdminSidebar";
@@ -19,7 +20,7 @@ export default function InventoryAdmin(){
     }, []);
 
     const fetchInventory = async () => {
-        const res = await fetch(`${apiUrl}/inventory`,{headers: {
+        const res = await adminFetch(`${apiUrl}/inventory`,{headers: {
                 "ngrok-skip-browser-warning": "true",
             },});
         const data = await res.json();
@@ -32,7 +33,7 @@ export default function InventoryAdmin(){
         console.log(inventoryId);
         try {
             let res;
-            res = await fetch(`${apiUrl}/inventory/${inventoryId}`, {
+            res = await adminFetch(`${apiUrl}/inventory/${inventoryId}`, {
                 method: "DELETE",
                 headers: { "Content-Type": "application/json",  "ngrok-skip-browser-warning": "true" },
             });
@@ -50,7 +51,7 @@ export default function InventoryAdmin(){
     const handleAdd = async () => {
         try {
             // Lấy tất cả sản phẩm
-            const productRes = await fetch(`${apiUrl}/product/new-product`, {
+            const productRes = await adminFetch(`${apiUrl}/product/new-product`, {
                 headers: { "ngrok-skip-browser-warning": "true" },
             });
             const newProducts = await productRes.json();
@@ -75,7 +76,7 @@ export default function InventoryAdmin(){
         }
 
         try {
-        const res = await fetch(`${apiUrl}/inventory/add`, {
+        const res = await adminFetch(`${apiUrl}/inventory/add`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -108,7 +109,7 @@ export default function InventoryAdmin(){
   const handleConfirmEdit = async () => {
     if (quantity <= 0) return alert("Quantity must > 0");
 
-    const res = await fetch(`${apiUrl}/inventory/${editItem.InventoryID}`, {
+    const res = await adminFetch(`${apiUrl}/inventory/${editItem.InventoryID}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",

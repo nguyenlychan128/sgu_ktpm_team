@@ -1,3 +1,4 @@
+import { adminFetch } from "../../services/api";
 import AdminSidebar from "../../components/AdminComponent/AdminSidebar"
 import HeaderAdmin from "../../components/AdminComponent/HeaderAdmin"
 import Pagination from "../../components/MainContent/Pagination";
@@ -8,7 +9,7 @@ export default function UserAdmin(){
     const [currentPage, setCurrentPage] = useState(1);
     const productsPerPage = 5;
     useEffect(() => {
-            fetch(`${apiUrl}/user`,{headers: {
+            adminFetch(`${apiUrl}/user`,{headers: {
                 "ngrok-skip-browser-warning": "true",
             },})
             .then(res => res.json())
