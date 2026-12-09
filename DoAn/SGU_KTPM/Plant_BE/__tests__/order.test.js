@@ -12,7 +12,7 @@ jest.mock('../models/inventoryModel');
 // Create express app for testing
 const app = express();
 app.use(express.json());
-app.use('/api/order', orderRoutes);
+app.use('/api/orders', orderRoutes);
 
 describe('Order Management Tests', () => {
   beforeEach(() => {
@@ -40,7 +40,7 @@ describe('Order Management Tests', () => {
       inventoryModel.reduceStock.mockResolvedValue(true);
 
       const response = await request(app)
-        .post('/api/order')
+        .post('/api/orders')
         .set('Authorization', `Bearer ${token}`)
         .send(orderData);
 
@@ -93,7 +93,7 @@ describe('Order Management Tests', () => {
       orderModel.getOrdersByUser.mockResolvedValue(mockOrders);
 
       const response = await request(app)
-        .get('/api/order/my-orders')
+        .get('/api/orders/my-orders')
         .set('Authorization', `Bearer ${token}`)
         .query({ page: 1, limit: 2, status: 'All' });
 
@@ -110,6 +110,26 @@ describe('Order Management Tests', () => {
         limit: 2,
         status: 'All'
       });
+    });
+  });
+
+  describe('Authentication boundary - protected order routes', () => {
+    it('should reject a request with no token (401) and never touch the model', async () => {
+      const response = await request(app).get('/api/orders/my-orders');
+
+      expect(response.status).toBe(401);
+      expect(response.body).toHaveProperty('msg', 'No token, authorization denied');
+      expect(orderModel.getOrdersByUser).not.toHaveBeenCalled();
+    });
+
+    it('should reject a malformed/unsigned token (403)', async () => {
+      const response = await request(app)
+        .get('/api/orders/my-orders')
+        .set('Authorization', 'Bearer not-a-valid-jwt');
+
+      expect(response.status).toBe(403);
+      expect(response.body).toHaveProperty('msg', 'Token is not valid');
+      expect(orderModel.getOrdersByUser).not.toHaveBeenCalled();
     });
   });
 });
