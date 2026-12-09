@@ -13,7 +13,7 @@ jest.mock('../utils/hash', () => ({
   comparePassword: jest.fn()
 }));
 
-const { comparePassword } = require('../utils/hash');
+const { comparePassword, hashPassword } = require('../utils/hash');
 
 // Create express app for testing
 const app = express();
@@ -104,4 +104,40 @@ describe('Authentication Tests', () => {
       expect(comparePassword).not.toHaveBeenCalled();
     });
   });
-});
+
+
+describe('Register', () => {
+  beforeEach(() => jest.clearAllMocks());
+
+  it('should register a new user and store a hashed password', async () => {
+    userModel.findByEmail.mockResolvedValue(null);
+    userModel.createUser.mockResolvedValue(1);
+    hashPassword.mockResolvedValue('hashed-secret');
+
+    const response = await request(app)
+      .post('/api/user/register')
+      .send({ name: 'Anh Bon', email: 'new@example.com', password: '123456' });
+
+    expect(response.status).toBe(201);
+    expect(response.body).toHaveProperty('msg', 'Register successful!');
+    expect(hashPassword).toHaveBeenCalledWith('123456');
+    expect(userModel.createUser).toHaveBeenCalledWith({
+      name: 'Anh Bon',
+      email: 'new@example.com',
+      passwordHash: 'hashed-secret'
+    });
+  });
+
+  it('should reject a duplicate email without creating a user', async () => {
+    userModel.findByEmail.mockResolvedValue({ UserID: 1, Email: 'dup@example.com' });
+
+    const response = await request(app)
+      .post('/api/user/register')
+      .send({ name: 'Anh Bon', email: 'dup@example.com', password: '123456' });
+
+    expect(response.status).toBe(400);
+    expect(response.body).toHaveProperty('msg', 'email has existed');
+    expect(userModel.createUser).not.toHaveBeenCalled();
+    expect(hashPassword).not.toHaveBeenCalled();
+  });
+});});

@@ -4,7 +4,7 @@
 
 Dự án đã được thiết lập với **unit tests hoàn chỉnh** và **GitHub Actions CI/CD** tự động.
 
-### ✅ 4 Chức năng đã test (22 test cases: 12 BE + 10 FE)
+### ✅ Các lớp kiểm thử đã test (128 test cases: 50 BE + 74 FE + 4 E2E)
 
 | #   | Chức năng     | File              | Tests                 |
 | --- | ------------- | ----------------- | --------------------- |
@@ -48,4 +48,4 @@ Chi tiết: [CART_ARCHITECTURE.md](DoAn/SGU_KTPM/CART_ARCHITECTURE.md)
 
 ---
 
-**🎉 22/22 test cases PASS. Coverage = baseline Sprint 1; tiếp tục bổ sung component test & E2E.**
+**🎉 128 test cases PASS (50 BE + 74 FE + 4 E2E). Sprint 1 → 3 hoàn thành; perf + mutation testing đi kèm.**

@@ -100,8 +100,8 @@ Dự án đã được thiết lập đầy đủ với unit tests cho **Backend
 
 **Triggers:**
 
-- Push to: `main`, `develop`, `Tuan`
-- Pull requests to: `main`, `develop`
+- Push to: `main`, `Dev`, `Tuan`
+- Pull requests to: `main`, `Dev`
 - Manual dispatch
 
 ### 5. Documentation Files
@@ -149,7 +149,7 @@ Dự án đã được thiết lập đầy đủ với unit tests cho **Backend
 
 ---
 
-**📊 Tổng cộng: 22 test cases (12 Backend + 10 Frontend) cho 4 chức năng chính**
+**📊 (Sprint 1) Tổng cộng: 22 test cases (12 Backend + 10 Frontend). Cập nhật Sprint 3 cuối cùng: 124 unit/component + 4 E2E = 128, xem README.**
 
 > **📝 Về Giỏ hàng:** Giỏ hàng được quản lý hoàn toàn ở **Frontend** thông qua CartContext và localStorage.
 >
@@ -213,7 +213,7 @@ git push origin Tuan
 
 ## 📊 Coverage Report
 
-Số liệu đo được ở Sprint 1: Backend 43.27% statements / 47.82% branches / 26.08% functions; Frontend 2.85% statements (CartContext riêng 96.51%). `coverageThreshold` đã được thiết lập làm baseline và sẽ tăng dần.
+Số liệu đo được ở Sprint 1: Backend 43.27% statements / 47.82% branches / 26.08% functions; Frontend 2.85% statements (CartContext riêng 96.51%). **Cập nhật Sprint 3:** Backend 76.02 / 84.44 / 75.00 / 76.04; Frontend 32.68 / 76.85 / 44.04 / 32.68; `coverageThreshold` đã ratchet từ baseline.
 
 Sau khi chạy tests, coverage report sẽ được tạo trong thư mục `coverage/`:
 

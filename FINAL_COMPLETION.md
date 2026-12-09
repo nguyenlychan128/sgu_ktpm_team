@@ -129,8 +129,8 @@ git push origin Tuan
 
 ### Auto-run triggers:
 
-- ✅ Push to `main`, `develop`, `Tuan`
-- ✅ Pull requests to `main`, `develop`
+- ✅ Push to `main`, `Dev`, `Tuan`
+- ✅ Pull requests to `main`, `Dev`
 - ✅ Manual workflow dispatch
 
 ### When tests PASS ✅
@@ -311,3 +311,29 @@ npm test -- --run
 **🎉 HOÀN THÀNH 100% YÊU CẦU! 🎉**
 
 **Chúc bạn code vui vẻ và tests luôn pass! 💚**
+
+
+---
+
+# Sprint 2 + Sprint 3 (bổ sung)
+
+## Sprint 2 - Chiều sâu kiểm thử
+- **PR 7:** Tách utils/productQuery.js, sửa SQL injection, viết lại test tautological → BE testing search.
+- **PR 8:** Phân quyền admin (erifyToken + equireRole, ownership order), FE dminFetch/customerFetch, uthz test.
+- **PR 9:** Sửa Checkout double-submit, Register stale-validation, Shop dep, Cart JSON hỏng; component test Cart/Checkout/Order/Register.
+- **PR 10:** RTM (DoAn_related/Nguyen/RTM.md) + test case template + nguyên tắc chống test tautology.
+- **PR 11:** Negative + boundary + state-transition; clamp số lượng; boundary validation.
+
+## Sprint 3 - Mở rộng
+- **PR 12:** E2E Playwright (khách mua hàng COD; admin thêm sản phẩm) + CI 	est-e2e.
+- **PR 13:** Kiểm thử hiệu năng perf/load-search.js, p50/p95/p99, error rate, p95 < 3s, 
+pm run test:perf.
+- **PR 14:** Mutation testing Stryker cho CartContext, **97.37%** score.
+- **PR 15:** Ratchet coverageThreshold, đồng nhất docs/trigger.
+
+## Số test hiện tại
+- BE: **50**
+- FE unit/component: **74**
+- E2E Playwright: **4**
+- **Tổng: 128** (+ perf + mutation không tính case chức năng)
+- Coverage BE ~76.02 / 84.44 / 75.00 / 76.04; FE ~32.68 / 76.85 / 44.04 / 32.68; Mutation CartContext **97.37%**.

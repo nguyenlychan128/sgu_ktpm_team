@@ -2,9 +2,9 @@ name: Unit Tests CI
 
 on:
   push:
-    branches: [main, develop, Tuan]
+    branches: [main, Dev, Tuan]
   pull_request:
-    branches: [main, develop]
+    branches: [main, Dev]
   workflow_dispatch:
 
 # github-script needs write access to open/update failure issues.
