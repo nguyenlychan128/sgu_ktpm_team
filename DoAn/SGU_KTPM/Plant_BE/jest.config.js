@@ -6,6 +6,7 @@ module.exports = {
     'controllers/**/*.js',
     'routes/**/*.js',
     'middleware/**/*.js',
+    'utils/productQuery.js',
     '!**/node_modules/**'
   ],
   testMatch: [
