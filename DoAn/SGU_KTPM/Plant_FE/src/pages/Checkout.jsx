@@ -230,7 +230,9 @@ export default function Checkout(){
                                             {errors.cardNumber && (<p className="error-message">{errors.cardNumber}</p>)}
                                         </div>
                                     </div>
-                                    <button type="submit" className="btn checkout__sumbit" onClick={handleSubmit}>Place order</button>
+                                    {/* Chỉ submit qua onSubmit của form. Gắn cả onClick khiến một
+                        lần click gọi handleSubmit 2 lần (double submit). */}
+                    <button type="submit" className="btn checkout__sumbit">Place order</button>
                                 </form>
                             </div>
                         </div>

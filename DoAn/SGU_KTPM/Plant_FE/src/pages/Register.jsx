@@ -31,46 +31,61 @@ export default function Register(){
         }));
     };
 
-    const validateField = (name, value) => {
+    // Hàm thuần trả về message; không setState bên trong để handleSubmit
+    // không đọc phải `errors` cũ (React setState là bất đồng bộ).
+    const validateField = (name, value, formState = form) => {
         let message = "";
         if (name === "name") {
-            if (value && value.length < 3) {
-                message = "Name must be at least 10 characters";
-            } else if (value && !/^[A-Za-z\s]+$/.test(value)) {
+            if (!value) {
+                message = "Name is required";
+            } else if (value.length < 3) {
+                message = "Name must be at least 3 characters";
+            } else if (!/^[A-Za-z\s]+$/.test(value)) {
                 message = "Name must not contain special characters or numbers";
             }
         }
 
         if (name === "email") {
-            if (value && !/^\S+@\S+\.\S+$/.test(value)) {
+            if (!value) {
+                message = "Email is required";
+            } else if (!/^\S+@\S+\.\S+$/.test(value)) {
                 message = "Email is invalid";
             }
         }
 
         if (name === "password") {
-            if (value && value.length < 6) {
+            if (!value) {
+                message = "Password is required";
+            } else if (value.length < 6) {
                 message = "Password must be at least 6 characters";
             }
         }
 
         if (name === "repassword") {
-            if (value && value !== form.password) {
+            if (!value) {
+                message = "Password confirmation is required";
+            } else if (value !== formState.password) {
                 message = "Passwords do not match";
             }
         }
-        setErrors((prev) => ({ ...prev, [name]: message }));
+        return message;
     };
 
     const handleBlur = (e) => {
         const { name, value } = e.target;
-        validateField(name, value);
+        setErrors((prev) => ({ ...prev, [name]: validateField(name, value) }));
     };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        Object.entries(form).forEach(([name, value]) => validateField(name, value));
+        // Validate lại từ state `form` hiện tại và đọc trả về, không đọc `errors`.
+        const newErrors = {};
+        Object.entries(form).forEach(([name, value]) => {
+            newErrors[name] = validateField(name, value, form);
+        });
+        setErrors(newErrors);
 
-        if (Object.values(errors).every((err) => !err)) {
+        if (Object.values(newErrors).every((err) => !err)) {
             try {
                 const res = await fetch(`${apiUrl}/user/register`, {
                     method: "POST",

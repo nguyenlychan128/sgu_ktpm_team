@@ -44,7 +44,7 @@ export default function Shop(){
 
     useEffect(() => {
         fetchProducts();
-    }, [currentPage, category, priceFilter]);
+    }, [currentPage, category, priceFilter, keyword]);
 
     const handleSearch = (e) => {
         e.preventDefault();
