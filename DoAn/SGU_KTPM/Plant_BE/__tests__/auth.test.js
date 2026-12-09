@@ -2,12 +2,18 @@ const request = require('supertest');
 const express = require('express');
 const userRoutes = require('../routes/userRoutes');
 const userModel = require('../models/userModel');
-const { hashPassword } = require('../utils/hash');
 const jwt = require('jsonwebtoken');
 
-// Mock the models
+// Mock the boundary dependencies. Mock comparePassword explicitly: auto-mocking
+// utils/hash would make comparePassword return undefined and break the login
+// success path while making the failure path pass for the wrong reason.
 jest.mock('../models/userModel');
-jest.mock('../utils/hash');
+jest.mock('../utils/hash', () => ({
+  hashPassword: jest.fn(),
+  comparePassword: jest.fn()
+}));
+
+const { comparePassword } = require('../utils/hash');
 
 // Create express app for testing
 const app = express();
@@ -32,10 +38,7 @@ describe('Authentication Tests', () => {
 
       // Mock functions
       userModel.findByEmail.mockResolvedValue(mockUser);
-      
-      // Mock bcrypt comparePassword to return true
-      const bcrypt = require('bcrypt');
-      jest.spyOn(bcrypt, 'compare').mockResolvedValue(true);
+      comparePassword.mockResolvedValue(true);
 
       const response = await request(app)
         .post('/api/user/login')
@@ -49,10 +52,13 @@ describe('Authentication Tests', () => {
       expect(response.body).toHaveProperty('token');
       expect(response.body).toHaveProperty('role', 'User');
       
-      // Verify token is valid
-      const decoded = jwt.verify(response.body.token, process.env.JWT_SECRET || 'secretkey');
+      expect(comparePassword).toHaveBeenCalledWith('correctpassword', mockUser.PasswordHash);
+
+      // Verify token is valid and signed with the same secret as the controller
+      const decoded = jwt.verify(response.body.token, process.env.JWT_SECRET);
       expect(decoded).toHaveProperty('id', 1);
       expect(decoded).toHaveProperty('email', 'test@example.com');
+      expect(decoded).toHaveProperty('role', 'User');
     });
   });
 
@@ -69,10 +75,7 @@ describe('Authentication Tests', () => {
 
       // Mock functions
       userModel.findByEmail.mockResolvedValue(mockUser);
-      
-      // Mock bcrypt comparePassword to return false
-      const bcrypt = require('bcrypt');
-      jest.spyOn(bcrypt, 'compare').mockResolvedValue(false);
+      comparePassword.mockResolvedValue(false);
 
       const response = await request(app)
         .post('/api/user/login')
@@ -84,6 +87,21 @@ describe('Authentication Tests', () => {
       expect(response.status).toBe(400);
       expect(response.body).toHaveProperty('msg', 'Invalid email or password');
       expect(response.body).not.toHaveProperty('token');
+      expect(comparePassword).toHaveBeenCalledWith('wrongpassword', mockUser.PasswordHash);
+    });
+  });
+
+  describe('POST /api/user/login - Unknown email', () => {
+    it('should reject login without checking a password when the email does not exist', async () => {
+      userModel.findByEmail.mockResolvedValue(null);
+
+      const response = await request(app)
+        .post('/api/user/login')
+        .send({ email: 'unknown@example.com', password: 'anything' });
+
+      expect(response.status).toBe(400);
+      expect(response.body).toHaveProperty('msg', 'Invalid email or password');
+      expect(comparePassword).not.toHaveBeenCalled();
     });
   });
 });
