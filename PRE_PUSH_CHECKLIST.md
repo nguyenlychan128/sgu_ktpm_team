@@ -18,7 +18,7 @@ npm install
 npm test
 ```
 
-- [ ] Tất cả test PASS ✅ (BE + FE + E2E; hiện 155 test cases + 1 E2E full-stack opt-in)
+- [ ] Tất cả test PASS ✅ (BE + FE + E2E; hiện 156 test cases + 1 E2E full-stack opt-in)
 - [ ] Không có warnings quan trọng
 - [ ] Coverage report được tạo trong `coverage/`
 
@@ -105,7 +105,7 @@ PASS  __tests__/search.test.js
     ✓ GET /api/product - Search products with filters
 
 Test Suites: 7 passed, 7 total
-Tests:       68 passed, 68 total
+Tests:       69 passed, 69 total
 Snapshots:   0 total
 Time:        X.XXXs
 ```

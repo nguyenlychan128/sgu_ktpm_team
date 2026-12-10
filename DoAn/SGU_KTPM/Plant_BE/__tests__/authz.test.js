@@ -121,11 +121,14 @@ describe('Phân quyền - Order', () => {
     }
   );
 
-  it('user xem chi tiết đơn hàng của mình -> 200', async () => {
+  it('user xem chi tiết đơn hàng của mình -> 200 với đúng sản phẩm và giá', async () => {
     orderModel.getOrderOwner.mockResolvedValue({ UserID: 1 });
-    orderModel.getOrderDetail.mockResolvedValue([]);
+    orderModel.getOrderDetail.mockResolvedValue([
+      { OrderDetailID: 1, ProductID: 1, Quantity: 2, UnitPrice: 150000, SubTotal: 300000, pName: 'Cây Sen Đá', pPrice: 150000 }
+    ]);
     const res = await request(app).get('/api/orders/order-detail/1').set(...auth(userToken));
     expect(res.status).toBe(200);
+    expect(res.body[0]).toMatchObject({ pName: 'Cây Sen Đá', pPrice: 150000, Quantity: 2, SubTotal: 300000 });
   });
 
   it('user không xem được chi tiết đơn hàng người khác -> 403', async () => {
@@ -184,6 +187,31 @@ describe('Phân quyền - User & Inventory', () => {
     userModel.getAllUser.mockResolvedValue([]);
     const res = await request(app).get('/api/user').set(...auth(adminToken));
     expect(res.status).toBe(200);
+  });
+
+  it('admin thêm/sửa/xóa tồn kho -> 200 và gọi đúng model', async () => {
+    inventoryModel.addInventory.mockResolvedValue(true);
+    inventoryModel.updateInventory.mockResolvedValue(true);
+    inventoryModel.deleteInventory.mockResolvedValue(true);
+
+    const add = await request(app)
+      .post('/api/inventory/add')
+      .set(...auth(adminToken))
+      .send({ ProductID: 1, Quantity: 50 });
+    const update = await request(app)
+      .put('/api/inventory/1')
+      .set(...auth(adminToken))
+      .send({ Quantity: 40 });
+    const del = await request(app)
+      .delete('/api/inventory/1')
+      .set(...auth(adminToken));
+
+    expect(add.status).toBe(200);
+    expect(update.status).toBe(200);
+    expect(del.status).toBe(200);
+    expect(inventoryModel.addInventory).toHaveBeenCalledWith({ ProductID: 1, Quantity: 50 });
+    expect(inventoryModel.updateInventory).toHaveBeenCalledWith('1', 40);
+    expect(inventoryModel.deleteInventory).toHaveBeenCalledWith('1');
   });
 
   it('GET /api/inventory chỉ admin; POST /api/inventory/stock vẫn công khai', async () => {

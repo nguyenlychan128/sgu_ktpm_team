@@ -332,10 +332,10 @@ pm run test:perf.
 - **PR 15:** Ratchet coverageThreshold, đồng nhất docs/trigger.
 
 ## Số test hiện tại
-- BE: **68**
+- BE: **69**
 - FE unit/component: **81**
 - E2E Playwright chạy thường: **6** (+1 full-stack opt-in)
-- **Tổng: 155** (+ perf + mutation không tính case chức năng)
+- **Tổng: 156** (+ perf + mutation không tính case chức năng)
 - Coverage BE ~77.81 / 88.33 / 77.41 / 77.7; FE ~40.37 / 79.28 / 48.42 / 40.37; Mutation CartContext **97.37%**.
 - Perf: error 0%, p95 3.5ms → **PASS** ngưỡng 3s.
 
@@ -386,3 +386,11 @@ pm run db:init.
 ## Cấu hình còn lại bên ngoài repo
 - Bật branch protection trên GitHub cho main với 3 check: 	est-backend, 	est-frontend, 	est-e2e.
 - Điền env trên Render dashboard theo ender.yaml (không commit secret).
+
+---
+
+# PR 23 - Lấp nốt RTM
+- uthz.test.js: order-detail trả đúng pName/UnitPrice/SubTotal; admin CRUD tồn kho (add/update/delete) 200 + model calls.
+- ullstack.spec.js: search miss trả [], render giỏ 3 item < 2s, chi tiết đơn đúng sản phẩm/giá.
+- RTM: TDW-02/15/20/28 → ✅ (chỉ TDW-07 "dữ liệu lớn thật" còn 🟡).
+- Tổng test: 156 chạy thường + 1 opt-in.
