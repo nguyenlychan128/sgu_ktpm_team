@@ -253,38 +253,40 @@ Frontend chạy tại: http://localhost:5173 (Vite dev server)
 
 ## 🧪 Testing
 
-Dự án có **128 test cases** đang PASS: **50 Backend + 74 Frontend + 4 E2E** (trong đó Frontend = unit + component; E2E tách riêng Playwright). Số liệu coverage dưới đây là số thực tế từ `npm test`, không phải tỷ lệ pass được ghi tay. Ngưỡng tối thiểu được enforce trong `jest.config.js` / `vitest.config.js`. Mục tiêu đầy đủ + trạng thái truy vết xem `DoAn_related/Nguyen/RTM.md`.
+Dự án có **150 test cases** đang PASS: **65 Backend + 81 Frontend + 4 E2E** (Frontend = unit + component; E2E tách riêng Playwright). Số liệu coverage dưới đây là số thực tế từ `npm test`, không phải tỷ lệ pass được ghi tay. Ngưỡng tối thiểu được enforce trong `jest.config.js` / `vitest.config.js`. Trạng thái truy vết xem `DoAn_related/Nguyen/RTM.md`.
 
 ### 📊 Test Coverage (đo thực tế)
 
 | Component    | Test Cases | Statements | Branches | Functions | Status |
 | ------------ | ---------- | ---------- | -------- | --------- | ------ |
-| **Backend**  | 50         | 76.02%     | 84.44%   | 75.00%    | ✅ pass |
-| **Frontend** | 74         | 32.68%     | 76.85%   | 44.04%    | ✅ pass |
+| **Backend**  | 65         | 77.81%     | 88.33%   | 77.41%    | ✅ pass |
+| **Frontend** | 81         | 40.37%     | 79.28%   | 48.42%    | ✅ pass |
 | **E2E**      | 4          | —          | —        | —         | ✅ pass (Playwright, API mock) |
-| **Total**    | 128        | —          | —        | —         | ✅ pass |
+| **Total**    | 150        | —          | —        | —         | ✅ pass |
 
-**Coverage thresholds (Sprint 3):** BE 70 / 78 / 65 / 70 · FE 30 / 74 / 42 / 30 (stmts/branches/functions/lines). Trang render (Home/Shop/Admin) chưa component test nên coverage global FE chưa cao; các file đã test cao (vd `CartContext` ~96%).
+**Coverage thresholds (đã ratchet):** BE 76 / 86 / 76 / 76 · FE 38 / 78 / 46 / 38 (stmts/branches/functions/lines). `Shop`/`Header` đã có component test nên coverage global FE tăng; trang Admin vẫn chưa component test.
 
 ### Lớp kiểm thử
 
 | Lớp | Công cụ | Số test | File |
 |-----|---------|---------|------|
-| Unit + API (BE) | Jest + Supertest | 50 | `Plant_BE/__tests__/*.test.js` |
-| Unit + Component (FE) | Vitest + Testing Library | 74 | `Plant_FE/src/__tests__/*` |
+| Unit + API (BE) | Jest + Supertest | 65 | `Plant_BE/__tests__/*.test.js` |
+| Unit + Component (FE) | Vitest + Testing Library | 81 | `Plant_FE/src/__tests__/*` |
 | E2E | Playwright (Chromium, API chặn route) | 4 | `Plant_FE/tests/e2e/*.spec.js` |
 | Hiệu năng | Node perf runner (p95/p99, error rate) | kịch bản `Plant_BE/perf/load-search.js`, `npm run test:perf` | — |
 | Mutation testing | Stryker 8 (Vitest runner) | `CartContext`: **97.37%**, `npm run test:mutation` | `Plant_FE/stryker.conf.json` |
 
 ### 🔙 Backend Tests
 
-**Test Suites (5, 50 cases):**
+**Test Suites (6, 65 cases):**
 
 - ✅ `auth.test.js` - Authentication
 - ✅ `order.test.js` - Order Management
 - ✅ `product.test.js` - Product API
 - ✅ `search.test.js` - Product Search + logic lọc
 - ✅ `authz.test.js` - Phân quyền + chủ sở hữu + boundary/state + negative
+- ✅ `orderUtils.test.js` - Validate items + tính lại tổng
+- `npm run db:init` - Tạo schema/idempotent nếu DB bị xóa (`scripts/create-schema.js`)
 
 **Chạy tests:**
 
@@ -298,10 +300,12 @@ Watch mode: `npm run test:watch`.
 
 ### 🎨 Frontend Tests
 
-**Test Suites (6, 74 cases):**
+**Test Suites (8, 81 cases):**
 
 - `CartContext.test.jsx` - Giỏ hàng context + boundary + localStorage
 - `Cart.test.jsx` - Trang giỏ hàng component
+- `Shop.test.jsx` - Tìm kiếm/lọc + thông báo "Product not found!"
+- `Header.test.jsx` - Menu theo trạng thái đăng nhập/quyền
 - `Checkout.test.jsx` - Đặt hàng, validation, **chống double-submit**
 - `Checkout.validation.test.jsx` - Boundary/negative chi tiết checkout
 - `Order.test.jsx` - Lịch sử đơn hàng component

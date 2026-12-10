@@ -19,14 +19,14 @@ export default defineConfig({
         '*.config.js',
         'dist/'
       ],
-      // Sprint 1 baseline (2/40/17/2) đã được nâng ở Sprint 2-3; hiện đo
-      // ~32.68% stmts / 76.85% branches / 44.04% funcs. Threshold đặt thấp
-      // hơn một chút để chặn regression, không phải đo trần.
+      // Ratchet sau phase bổ sung (Shop/Header component test): đo ~40.37
+      // stmts / 79.28 branches / 48.42 funcs. Đặt thấp hơn một chút để chặn
+      // regression, không phải đo trần.
       thresholds: {
-        statements: 30,
-        branches: 74,
-        functions: 42,
-        lines: 30
+        statements: 38,
+        branches: 78,
+        functions: 46,
+        lines: 38
       }
     }
   }

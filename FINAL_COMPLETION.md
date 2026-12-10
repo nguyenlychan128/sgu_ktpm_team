@@ -332,8 +332,35 @@ pm run test:perf.
 - **PR 15:** Ratchet coverageThreshold, đồng nhất docs/trigger.
 
 ## Số test hiện tại
-- BE: **50**
-- FE unit/component: **74**
+- BE: **65**
+- FE unit/component: **81**
 - E2E Playwright: **4**
-- **Tổng: 128** (+ perf + mutation không tính case chức năng)
-- Coverage BE ~76.02 / 84.44 / 75.00 / 76.04; FE ~32.68 / 76.85 / 44.04 / 32.68; Mutation CartContext **97.37%**.
+- **Tổng: 150** (+ perf + mutation không tính case chức năng)
+- Coverage BE ~77.81 / 88.33 / 77.41 / 77.7; FE ~40.37 / 79.28 / 48.42 / 40.37; Mutation CartContext **97.37%**.
+
+---
+
+# Phase bổ sung sau review (PR 16-19)
+
+## PR 16 - Đơn hàng nguyên tử
+- utils/order.js: validate items + tính lại tổng từ unitPrice, bỏ 	otalAmount client.
+- orderModel.placeOrderAtomic: transaction, UPDLOCK kiểm tồn, INSERT order/detail, trừ tồn, rollback khi lỗi.
+- Tham số hóa status trong getOrdersByUser; sửa indById (uId → UserID).
+- BE 65 test; smoke DB thật POST order 201.
+
+## PR 17 - Script khởi tạo schema
+- scripts/create-schema.js: tạo 6 bảng + FK + 4 index, idempotent, seed khi rỗng; 
+pm run db:init.
+
+## PR 18 - Lấp ô trống RTM
+- Shop.test.jsx (5): render, "Product not found!", category, price, keyword.
+- Header.test.jsx (2): menu guest vs customer.
+
+## PR 19 - Tổng kết cuối
+- Ratchet coverage BE 76/86/76/76, FE 38/78/46/38.
+- RTM cập nhật; README/docs đồng nhất 150 test.
+
+## Còn lại ngoài tầm tự động
+- Perf p95 ~3.43s > 3s trên DB dùng chung (đã có index, script đo; chưa đo DB local).
+- E2E vẫn mock API; chưa luồng full-stack DB. Admin edit/delete chưa E2E.
+- Secret history: người dùng đã rotate, không xử lý trong phase này.

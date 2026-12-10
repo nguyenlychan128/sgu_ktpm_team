@@ -149,7 +149,7 @@ Dự án đã được thiết lập đầy đủ với unit tests cho **Backend
 
 ---
 
-**📊 (Sprint 1) Tổng cộng: 22 test cases (12 Backend + 10 Frontend). Cập nhật Sprint 3 cuối cùng: 124 unit/component + 4 E2E = 128, xem README.**
+**📊 (Sprint 1) Tổng cộng: 22 test cases (12 Backend + 10 Frontend). Cập nhật phase cuối: 146 unit/component (65 BE + 81 FE) + 4 E2E = 150, xem README.**
 
 > **📝 Về Giỏ hàng:** Giỏ hàng được quản lý hoàn toàn ở **Frontend** thông qua CartContext và localStorage.
 >

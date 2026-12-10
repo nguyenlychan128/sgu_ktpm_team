@@ -15,14 +15,14 @@ module.exports = {
   ],
   verbose: true,
   testTimeout: 10000,
-  // Sprint 1 baseline đã được nâng ở Sprint 2-3. Số liệu hiện đo ~73% stmts;
-  // threshold đặt thấp hơn một chút để chặn regression, không phải đo trần.
+  // Ratchet sau phase bổ sung: đo ~77.81 stmts / 88.33 branches / 77.41 funcs.
+  // Threshold đặt thấp hơn một chút để chặn regression, không phải đo trần.
   coverageThreshold: {
     global: {
-      statements: 70,
-      branches: 78,
-      functions: 65,
-      lines: 70
+      statements: 76,
+      branches: 86,
+      functions: 76,
+      lines: 76
     }
   }
 };
