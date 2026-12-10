@@ -32,7 +32,18 @@ exports.getAll = async ({offset, limit}) => {
   return { data: result.recordset, total };
 };
 
+// Cache ngắn hạn cho danh sách sản phẩm: dữ liệu ít đổi nhưng DB hosting
+// có độ trễ cao. TTL mặc định 10s; mọi thao tác ghi đều gọi clearProductCache.
+const listCache = new Map();
+const CACHE_TTL_MS = Number(process.env.PRODUCT_CACHE_TTL_MS || 10000);
+
+exports.clearProductCache = () => listCache.clear();
+
 exports.getLimit = async (filters) => {
+  const cacheKey = JSON.stringify(filters || {});
+  const cached = listCache.get(cacheKey);
+  if (cached && Date.now() - cached.at < CACHE_TTL_MS) return cached.value;
+
   const { where, params, offset, limit } = buildProductFilter(filters);
 
   const makeRequest = (withPaging) => {
@@ -60,7 +71,9 @@ exports.getLimit = async (filters) => {
   const countResult = await makeRequest(false).query(countQuery);
 
   const total = countResult.recordset[0].Total;
-  return { data: result.recordset, total };
+  const value = { data: result.recordset, total };
+  listCache.set(cacheKey, { at: Date.now(), value });
+  return value;
 };
 
 exports.getById = async (id) => {
@@ -69,6 +82,7 @@ exports.getById = async (id) => {
 };
 
 exports.updateProduct = async (id, product) => {
+  exports.clearProductCache();
   const { pName, pPrice, ImgURL, pDesc, CategoryID } = product;
 
   await mssql.query`
@@ -83,6 +97,7 @@ exports.updateProduct = async (id, product) => {
 };
 
 exports.addProduct = async (product) => {
+  exports.clearProductCache();
   const { pName, pPrice, ImgURL, pDesc, CategoryID } = product;
 
   try {
@@ -97,12 +112,14 @@ exports.addProduct = async (product) => {
 };
 
 exports.deleteProduct = async (id) => {
+  exports.clearProductCache();
   await mssql.query`
     DELETE FROM Product WHERE pId=${id} AND isBuy=0
   `;
 };
 
 exports.softDeleteProduct = async (id) => {
+  exports.clearProductCache();
   await mssql.query`
     UPDATE Product 
     SET isDelete = 1
