@@ -14,7 +14,7 @@ exports.findByEmail = async (email) => {
 
 // Tìm user theo id (sẽ cần khi verify JWT)
 exports.findById = async (id) => {
-  const result = await mssql.query`SELECT * FROM Users WHERE uId = ${id}`;
+  const result = await mssql.query`SELECT * FROM Users WHERE UserID = ${id}`;
   return result.recordset[0];
 };
 

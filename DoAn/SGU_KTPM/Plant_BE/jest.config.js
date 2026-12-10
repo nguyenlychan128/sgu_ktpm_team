@@ -7,6 +7,7 @@ module.exports = {
     'routes/**/*.js',
     'middleware/**/*.js',
     'utils/productQuery.js',
+    'utils/order.js',
     '!**/node_modules/**'
   ],
   testMatch: [
