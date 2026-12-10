@@ -253,16 +253,17 @@ Frontend chạy tại: http://localhost:5173 (Vite dev server)
 
 ## 🧪 Testing
 
-Dự án có **150 test cases** đang PASS: **65 Backend + 81 Frontend + 4 E2E** (Frontend = unit + component; E2E tách riêng Playwright). Số liệu coverage dưới đây là số thực tế từ `npm test`, không phải tỷ lệ pass được ghi tay. Ngưỡng tối thiểu được enforce trong `jest.config.js` / `vitest.config.js`. Trạng thái truy vết xem `DoAn_related/Nguyen/RTM.md`.
+Dự án có **155 test cases** chạy thường và PASS: **68 Backend + 81 Frontend + 6 E2E**. Thêm **1 E2E full-stack opt-in** (`E2E_REAL_API=1`) dùng DB thật — CI mặc định skip vì không có DB. Số liệu coverage dưới đây là số thực tế từ `npm test`, không phải tỷ lệ pass được ghi tay. Ngưỡng tối thiểu được enforce trong `jest.config.js` / `vitest.config.js`. Trạng thái truy vết xem `DoAn_related/Nguyen/RTM.md`.
 
 ### 📊 Test Coverage (đo thực tế)
 
 | Component    | Test Cases | Statements | Branches | Functions | Status |
 | ------------ | ---------- | ---------- | -------- | --------- | ------ |
-| **Backend**  | 65         | 77.81%     | 88.33%   | 77.41%    | ✅ pass |
+| **Backend**  | 68         | 77.81%     | 88.33%   | 77.41%    | ✅ pass |
 | **Frontend** | 81         | 40.37%     | 79.28%   | 48.42%    | ✅ pass |
-| **E2E**      | 4          | —          | —        | —         | ✅ pass (Playwright, API mock) |
-| **Total**    | 150        | —          | —        | —         | ✅ pass |
+| **E2E**      | 6          | —          | —        | —         | ✅ pass (Playwright, API mock) |
+| **E2E full-stack** | 1   | —          | —        | —         | ✅ opt-in, DB thật |
+| **Total**    | 155        | —          | —        | —         | ✅ pass |
 
 **Coverage thresholds (đã ratchet):** BE 76 / 86 / 76 / 76 · FE 38 / 78 / 46 / 38 (stmts/branches/functions/lines). `Shop`/`Header` đã có component test nên coverage global FE tăng; trang Admin vẫn chưa component test.
 
@@ -270,15 +271,16 @@ Dự án có **150 test cases** đang PASS: **65 Backend + 81 Frontend + 4 E2E**
 
 | Lớp | Công cụ | Số test | File |
 |-----|---------|---------|------|
-| Unit + API (BE) | Jest + Supertest | 65 | `Plant_BE/__tests__/*.test.js` |
+| Unit + API (BE) | Jest + Supertest | 68 | `Plant_BE/__tests__/*.test.js` |
 | Unit + Component (FE) | Vitest + Testing Library | 81 | `Plant_FE/src/__tests__/*` |
-| E2E | Playwright (Chromium, API chặn route) | 4 | `Plant_FE/tests/e2e/*.spec.js` |
-| Hiệu năng | Node perf runner (p95/p99, error rate) | kịch bản `Plant_BE/perf/load-search.js`, `npm run test:perf` | — |
+| E2E | Playwright (Chromium, API chặn route) | 6 | `Plant_FE/tests/e2e/{admin-crud,customer-checkout}.spec.js` |
+| E2E full-stack | Playwright + DB thật (opt-in) | 1 | `tests/e2e/fullstack.spec.js` |
+| Hiệu năng | Node perf runner (p95/p99, error rate) | `Plant_BE/perf/load-search.js`, `npm run test:perf` — **PASS**: error 0%, p95 3.5ms | — |
 | Mutation testing | Stryker 8 (Vitest runner) | `CartContext`: **97.37%**, `npm run test:mutation` | `Plant_FE/stryker.conf.json` |
 
 ### 🔙 Backend Tests
 
-**Test Suites (6, 65 cases):**
+**Test Suites (7, 68 cases):**
 
 - ✅ `auth.test.js` - Authentication
 - ✅ `order.test.js` - Order Management
@@ -286,6 +288,7 @@ Dự án có **150 test cases** đang PASS: **65 Backend + 81 Frontend + 4 E2E**
 - ✅ `search.test.js` - Product Search + logic lọc
 - ✅ `authz.test.js` - Phân quyền + chủ sở hữu + boundary/state + negative
 - ✅ `orderUtils.test.js` - Validate items + tính lại tổng
+- ✅ `productCache.test.js` - Cache danh sách sản phẩm (hit/clear/khác filter)
 - `npm run db:init` - Tạo schema/idempotent nếu DB bị xóa (`scripts/create-schema.js`)
 
 **Chạy tests:**
@@ -310,14 +313,15 @@ Watch mode: `npm run test:watch`.
 - `Checkout.validation.test.jsx` - Boundary/negative chi tiết checkout
 - `Order.test.jsx` - Lịch sử đơn hàng component
 - `Register.test.jsx` - Form đăng ký + regression validation
-- *(E2E tách riêng `tests/e2e`, 4 Playwright test)*
+- *(E2E tách riêng `tests/e2e`: 6 test chạy thường + 1 full-stack opt-in)*
 
 **Chạy tests:**
 
 ```bash
 cd DoAn/SGU_KTPM/Plant_FE
 npm test              # unit + component + coverage
-npm run test:e2e      # E2E Playwright
+npm run test:e2e      # E2E Playwright (6 chạy, 1 full-stack skip)
+E2E_REAL_API=1 npm run test:e2e  # bật E2E full-stack (cần backend + DB)
 npm run test:mutation # Stryker mutation testing (CartContext)
 
 # UI mode
@@ -335,7 +339,7 @@ npm run test:ui
 
 ## 🔄 CI/CD Pipeline
 
-Dự án sử dụng **GitHub Actions** để tự động hóa testing và deployment.
+Dự án sử dụng **GitHub Actions** để tự động hóa testing; cấu hình deploy có trong `DoAn/SGU_KTPM/render.yaml` (Render: BE Node + FE static, env DB/JWT/VITE_API_URL nhập trong dashboard). GitHub Actions hiện **chỉ chạy test**, không tự deploy.
 
 ### 🤖 Workflow Features
 

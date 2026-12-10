@@ -332,11 +332,12 @@ pm run test:perf.
 - **PR 15:** Ratchet coverageThreshold, đồng nhất docs/trigger.
 
 ## Số test hiện tại
-- BE: **65**
+- BE: **68**
 - FE unit/component: **81**
-- E2E Playwright: **4**
-- **Tổng: 150** (+ perf + mutation không tính case chức năng)
+- E2E Playwright chạy thường: **6** (+1 full-stack opt-in)
+- **Tổng: 155** (+ perf + mutation không tính case chức năng)
 - Coverage BE ~77.81 / 88.33 / 77.41 / 77.7; FE ~40.37 / 79.28 / 48.42 / 40.37; Mutation CartContext **97.37%**.
+- Perf: error 0%, p95 3.5ms → **PASS** ngưỡng 3s.
 
 ---
 
@@ -364,3 +365,24 @@ pm run db:init.
 - Perf p95 ~3.43s > 3s trên DB dùng chung (đã có index, script đo; chưa đo DB local).
 - E2E vẫn mock API; chưa luồng full-stack DB. Admin edit/delete chưa E2E.
 - Secret history: người dùng đã rotate, không xử lý trong phase này.
+
+---
+
+# Phase cuối (PR 20-22)
+
+## PR 20 - DB ổn định + perf đạt ngưỡng
+- config/db.js: pool config + middleware ensureDb tự nối lại; lỗi sanitize.
+- Cache TTL 10s cho getLimit, clear khi ghi product/inventory. Test productCache.test.js.
+- Perf DB thật: 456 request, 0 error, p95 3.5ms, p99 2813.8ms → PASS.
+
+## PR 21 - E2E full-stack + admin CRUD
+- ullstack.spec.js: UI → API → DB → lịch sử đơn, opt-in E2E_REAL_API=1, tự cleanup.
+- Admin add/edit/delete E2E.
+
+## PR 22 - Deploy + docs
+- ender.yaml: BE node + FE static, env sync false/generateValue.
+- RTM: TDW-06/21/27 → ✅; README/docs: 155 test + 1 opt-in.
+
+## Cấu hình còn lại bên ngoài repo
+- Bật branch protection trên GitHub cho main với 3 check: 	est-backend, 	est-frontend, 	est-e2e.
+- Điền env trên Render dashboard theo ender.yaml (không commit secret).
