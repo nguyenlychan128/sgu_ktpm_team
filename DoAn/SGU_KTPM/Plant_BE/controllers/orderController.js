@@ -1,32 +1,28 @@
 const orderModel = require("../models/orderModel");
-const inventoryModel = require("../models/inventoryModel");
+const { validateAndNormalizeItems, calculateOrderTotal } = require("../utils/order");
 
 exports.placeOrder = async (req, res) => {
   try {
-    // console.log("Order request body:", req.body);
-    // console.log("User from token:", req.user);
-    const { items, totalAmount, customerName, phoneNumber, address } = req.body;
-    const userId = req.user.id; // lấy từ verifyToken
-    // console.log(userId);
+    const { items, customerName, phoneNumber, address } = req.body;
 
-    // 1. Tạo order
-    const orderId = await orderModel.createOrder({
-      userId,
-      totalAmount,
+    // Validate + tính lại tổng từ items; bỏ qua totalAmount do client gửi.
+    const checked = validateAndNormalizeItems(items);
+    if (!checked.ok) return res.status(400).json({ msg: checked.msg });
+
+    const orderId = await orderModel.placeOrderAtomic({
+      userId: req.user.id, // lấy từ verifyToken
+      items: checked.items,
+      totalAmount: calculateOrderTotal(checked.items),
       customerName,
       phoneNumber,
       address
     });
 
-    // 2. Thêm order detail + cập nhật tồn kho
-    for (const item of items) {
-        // console.log(item);
-      await orderModel.addOrderDetail(orderId, item);
-      await inventoryModel.reduceStock(item.productId, item.quantity);
-    }
-
     res.status(201).json({ msg: "Order placed successfully!", orderId });
   } catch (err) {
+    if (err && err.code === 'INSUFFICIENT_STOCK') {
+      return res.status(400).json({ msg: err.message });
+    }
     res.status(500).json({ msg: "Server error", error: err.message });
   }
 };

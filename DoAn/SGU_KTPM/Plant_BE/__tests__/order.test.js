@@ -2,12 +2,10 @@ const request = require('supertest');
 const express = require('express');
 const orderRoutes = require('../routes/orderRoutes');
 const orderModel = require('../models/orderModel');
-const inventoryModel = require('../models/inventoryModel');
 const { generateTestToken } = require('../__tests__/helpers/testHelper');
 
-// Mock the models
+// Model được mock: test kiểm tra controller/route, không gọi DB thật.
 jest.mock('../models/orderModel');
-jest.mock('../models/inventoryModel');
 
 // Create express app for testing
 const app = express();
@@ -19,49 +17,82 @@ describe('Order Management Tests', () => {
     jest.clearAllMocks();
   });
 
-  describe('POST /api/order - Place order successfully', () => {
-    it('should create a new order successfully', async () => {
-      const token = generateTestToken({ id: 1, email: 'test@example.com', role: 'User' });
-      
-      const orderData = {
+  describe('POST /api/orders - Place order', () => {
+    const token = generateTestToken({ id: 1, email: 'test@example.com', role: 'User' });
+    const baseOrder = {
+      items: [
+        { productId: 1, quantity: 2, unitPrice: 100000 },
+        { productId: 2, quantity: 1, unitPrice: 150000 }
+      ],
+      // Client có thể gửi sai/lừa totalAmount; backend phải tự tính lại.
+      totalAmount: 1,
+      customerName: 'Test Customer',
+      phoneNumber: '0123456789',
+      address: '123 Test Street, Test City'
+    };
+
+    it('should recompute total from items and call the atomic model', async () => {
+      orderModel.placeOrderAtomic.mockResolvedValue(101);
+
+      const response = await request(app)
+        .post('/api/orders')
+        .set('Authorization', `Bearer ${token}`)
+        .send(baseOrder);
+
+      expect(response.status).toBe(201);
+      expect(response.body).toHaveProperty('orderId', 101);
+      expect(orderModel.placeOrderAtomic).toHaveBeenCalledWith({
+        userId: 1,
         items: [
-          { productId: 1, quantity: 2, price: 100000 },
-          { productId: 2, quantity: 1, price: 150000 }
+          { productId: 1, quantity: 2, unitPrice: 100000 },
+          { productId: 2, quantity: 1, unitPrice: 150000 }
         ],
         totalAmount: 350000,
         customerName: 'Test Customer',
         phoneNumber: '0123456789',
         address: '123 Test Street, Test City'
-      };
+      });
+    });
 
-      // Mock order creation
-      orderModel.createOrder.mockResolvedValue(101); // OrderID = 101
-      orderModel.addOrderDetail.mockResolvedValue(true);
-      inventoryModel.reduceStock.mockResolvedValue(true);
+    it.each([
+      [{ items: undefined }, 'Items must be a non-empty array'],
+      [{ items: [] }, 'Items must be a non-empty array'],
+      [{ items: [{ productId: 0, quantity: 1, unitPrice: 10 }] }, 'Invalid productId'],
+      [{ items: [{ productId: 1, quantity: -1, unitPrice: 10 }] }, 'Quantity must be a positive integer'],
+      [{ items: [{ productId: 1, quantity: 1.5, unitPrice: 10 }] }, 'Quantity must be a positive integer'],
+      [{ items: [{ productId: 1, quantity: 1, unitPrice: -5 }] }, 'Invalid unitPrice']
+    ])('should reject invalid payload %p with 400', async (extra, msg) => {
+      const response = await request(app)
+        .post('/api/orders')
+        .set('Authorization', `Bearer ${token}`)
+        .send({ ...baseOrder, ...extra });
+
+      expect(response.status).toBe(400);
+      expect(response.body).toHaveProperty('msg', msg);
+      expect(orderModel.placeOrderAtomic).not.toHaveBeenCalled();
+    });
+
+    it('should return 400 when stock is insufficient', async () => {
+      const err = new Error('Product 1 does not have enough stock');
+      err.code = 'INSUFFICIENT_STOCK';
+      orderModel.placeOrderAtomic.mockRejectedValue(err);
 
       const response = await request(app)
         .post('/api/orders')
         .set('Authorization', `Bearer ${token}`)
-        .send(orderData);
+        .send(baseOrder);
 
-      expect(response.status).toBe(201);
-      expect(response.body).toHaveProperty('msg', 'Order placed successfully!');
-      expect(response.body).toHaveProperty('orderId', 101);
-      
-      // Verify order was created
-      expect(orderModel.createOrder).toHaveBeenCalledWith({
-        userId: 1,
-        totalAmount: 350000,
-        customerName: 'Test Customer',
-        phoneNumber: '0123456789',
-        address: '123 Test Street, Test City'
-      });
-      
-      // Verify order details were added
-      expect(orderModel.addOrderDetail).toHaveBeenCalledTimes(2);
-      
-      // Verify inventory was reduced
-      expect(inventoryModel.reduceStock).toHaveBeenCalledTimes(2);
+      expect(response.status).toBe(400);
+      expect(response.body).toHaveProperty('msg', err.message);
+    });
+
+    it('should return 500 when the model throws an unexpected error', async () => {
+      orderModel.placeOrderAtomic.mockRejectedValue(new Error('DB down'));
+      const response = await request(app)
+        .post('/api/orders')
+        .set('Authorization', `Bearer ${token}`)
+        .send(baseOrder);
+      expect(response.status).toBe(500);
     });
   });
 

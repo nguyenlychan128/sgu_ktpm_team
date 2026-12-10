@@ -25,38 +25,98 @@ exports.addOrderDetail = async (orderId, detail) => {
   await mssql.query`UPDATE Product SET IsBuy = 1 WHERE pId = ${productId}`;
 };
 
-// Lấy đơn hàng theo UserID
-exports.getOrdersByUser = async (userId, {offset, limit, status}) => {
-  let whereClause = `WHERE Status = '${status}' AND UserID = ${userId}`;
-  console.log(status);
-  if (status === "All"){
-    whereClause = `WHERE UserID = ${userId}`;
+// Đặt hàng nguyên tử: kiểm tồn kho, tạo order, thêm chi tiết và trừ tồn
+// trong cùng transaction. Lỗi giữa chừng → rollback, không để đơn rỗng.
+exports.placeOrderAtomic = async ({ userId, items, totalAmount, customerName, phoneNumber, address }) => {
+  const transaction = new mssql.Transaction();
+  await transaction.begin();
+
+  try {
+    // Kiểm tồn từng item trước khi ghi; UPDLOCK tránh 2 request cùng trừ một lúc.
+    for (const item of items) {
+      const stockResult = await transaction.request()
+        .input('ProductID', mssql.Int, item.productId)
+        .query('SELECT Quantity FROM Inventory WITH (UPDLOCK, ROWLOCK) WHERE ProductID = @ProductID');
+
+      const available = stockResult.recordset[0] && stockResult.recordset[0].Quantity;
+      if (typeof available !== 'number' || available < item.quantity) {
+        const err = new Error(`Product ${item.productId} does not have enough stock`);
+        err.code = 'INSUFFICIENT_STOCK';
+        throw err;
+      }
+    }
+
+    const orderResult = await transaction.request()
+      .input('UserID', mssql.Int, userId)
+      .input('TotalAmount', mssql.Decimal(18, 2), totalAmount)
+      .input('CustomerName', mssql.NVarChar, customerName || null)
+      .input('PhoneNumber', mssql.NVarChar, phoneNumber || null)
+      .input('Address', mssql.NVarChar, address || null)
+      .query(`
+        INSERT INTO Orders (UserID, TotalAmount, CustomerName, PhoneNumber, Address)
+        OUTPUT INSERTED.OrderID
+        VALUES (@UserID, @TotalAmount, @CustomerName, @PhoneNumber, @Address)
+      `);
+
+    const orderId = orderResult.recordset[0].OrderID;
+
+    for (const item of items) {
+      await transaction.request()
+        .input('OrderID', mssql.Int, orderId)
+        .input('ProductID', mssql.Int, item.productId)
+        .input('Quantity', mssql.Int, item.quantity)
+        .input('UnitPrice', mssql.Decimal(18, 2), item.unitPrice)
+        .query(`
+          INSERT INTO OrderDetail (OrderID, ProductID, Quantity, UnitPrice)
+          VALUES (@OrderID, @ProductID, @Quantity, @UnitPrice)
+        `);
+
+      await transaction.request()
+        .input('ProductID', mssql.Int, item.productId)
+        .input('Quantity', mssql.Int, item.quantity)
+        .query('UPDATE Inventory SET Quantity = Quantity - @Quantity WHERE ProductID = @ProductID');
+
+      await transaction.request()
+        .input('ProductID', mssql.Int, item.productId)
+        .query('UPDATE Product SET isBuy = 1 WHERE pId = @ProductID');
+    }
+
+    await transaction.commit();
+    return orderId;
+  } catch (err) {
+    await transaction.rollback();
+    throw err;
   }
-  const query = `
-    SELECT *
-    FROM Orders
-    ${whereClause}
+};
+
+// Lấy đơn hàng theo UserID - toàn bộ giá trị đều đi qua parameter.
+exports.getOrdersByUser = async (userId, { offset, limit, status }) => {
+  const whereClause = status === 'All'
+    ? 'WHERE UserID = @UserId'
+    : 'WHERE UserID = @UserId AND Status = @Status';
+
+  const makeRequest = (withPaging) => {
+    const request = new mssql.Request();
+    request.input('UserId', mssql.Int, userId);
+    if (status !== 'All') request.input('Status', mssql.NVarChar, status);
+    if (withPaging) {
+      request.input('Offset', mssql.Int, offset);
+      request.input('Limit', mssql.Int, limit);
+    }
+    return request;
+  };
+
+  const result = await makeRequest(true).query(`
+    SELECT * FROM Orders ${whereClause}
     ORDER BY OrderID
-    OFFSET ${offset} ROWS
-    FETCH NEXT ${limit} ROWS ONLY;
-  `;
-  const result = await mssql.query(query);
+    OFFSET @Offset ROWS FETCH NEXT @Limit ROWS ONLY
+  `);
 
-  // Đếm tổng số dòng
-  const countQuery = `
-    SELECT COUNT(*) AS Total
-    FROM Orders
-    ${whereClause};
-  `;
-  const countResult = await mssql.query(countQuery);
+  const countResult = await makeRequest(false).query(
+    `SELECT COUNT(*) AS Total FROM Orders ${whereClause}`
+  );
 
-  const total = countResult.recordset[0].Total;
-  return { data: result.recordset, total };
-  // console.log(userId);
-  // const result = await mssql.query`
-  //   SELECT * FROM Orders WHERE UserID = ${userId}
-  // `;
-  // return result.recordset;
+  return { data: result.recordset, total: countResult.recordset[0].Total };
 };
 
 // Lấy tất cả đơn hàng
