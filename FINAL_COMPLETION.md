@@ -394,3 +394,13 @@ pm run db:init.
 - ullstack.spec.js: search miss trả [], render giỏ 3 item < 2s, chi tiết đơn đúng sản phẩm/giá.
 - RTM: TDW-02/15/20/28 → ✅ (chỉ TDW-07 "dữ liệu lớn thật" còn 🟡).
 - Tổng test: 156 chạy thường + 1 opt-in.
+
+---
+
+# PR 24 - TDW-07 dữ liệu lớn
+- perf/large-data-search.js: seed tạm 2000 sản phẩm (một lệnh INSERT set-based), bật backend, chạy load-search với PRODUCT_CACHE_TTL_MS=0, cleanup trong finally.
+- 
+pm run test:perf:large.
+- Kết quả: 4645 request, error 0%, p50 0.7ms, p95 2.9ms, p99 531.9ms → PASS.
+- Kiểm tra sau cleanup: Seeds=0, Products=6, Inventory=6.
+- RTM: TDW-07 → ✅ (không còn ô 🟡/⏳/🔴).
