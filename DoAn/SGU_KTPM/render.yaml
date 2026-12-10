@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: plant-be
+    runtime: node
+    rootDir: DoAn/SGU_KTPM/Plant_BE
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/product
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: PORT
+        value: "3000"
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_SERVER
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+
+  - type: web
+    name: plant-fe
+    runtime: static
+    rootDir: DoAn/SGU_KTPM/Plant_FE
+    plan: free
+    buildCommand: npm ci && npm run build
+    staticBuildPath: dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false
