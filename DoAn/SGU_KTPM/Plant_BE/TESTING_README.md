@@ -23,6 +23,14 @@ cd DoAn/SGU_KTPM/Plant_BE
 npm install
 ```
 
+### Bước 1b: Khởi tạo schema (khi DB trống / bị xóa)
+
+```bash
+npm run db:init
+```
+
+Script `scripts/create-schema.js` tạo 6 bảng (`Users`, `Category`, `Product`, `Inventory`, `Orders`, `OrderDetail`), khóa ngoài, index và seed tối thiểu nếu bảng còn rỗng. Chạy lại nhiều lần không nhân đôi dữ liệu.
+
 ### Bước 2: Cấu hình môi trường (nếu cần)
 
 Đảm bảo file `.env` có các biến sau:
