@@ -253,17 +253,17 @@ Frontend chạy tại: http://localhost:5173 (Vite dev server)
 
 ## 🧪 Testing
 
-Dự án có **155 test cases** chạy thường và PASS: **68 Backend + 81 Frontend + 6 E2E**. Thêm **1 E2E full-stack opt-in** (`E2E_REAL_API=1`) dùng DB thật — CI mặc định skip vì không có DB. Số liệu coverage dưới đây là số thực tế từ `npm test`, không phải tỷ lệ pass được ghi tay. Ngưỡng tối thiểu được enforce trong `jest.config.js` / `vitest.config.js`. Trạng thái truy vết xem `DoAn_related/Nguyen/RTM.md`.
+Dự án có **156 test cases** chạy thường và PASS: **69 Backend + 81 Frontend + 6 E2E**. Thêm **1 E2E full-stack opt-in** (`E2E_REAL_API=1`) dùng DB thật — CI mặc định skip vì không có DB. Số liệu coverage dưới đây là số thực tế từ `npm test`, không phải tỷ lệ pass được ghi tay. Ngưỡng tối thiểu được enforce trong `jest.config.js` / `vitest.config.js`. Trạng thái truy vết xem `DoAn_related/Nguyen/RTM.md`.
 
 ### 📊 Test Coverage (đo thực tế)
 
 | Component    | Test Cases | Statements | Branches | Functions | Status |
 | ------------ | ---------- | ---------- | -------- | --------- | ------ |
-| **Backend**  | 68         | 77.81%     | 88.33%   | 77.41%    | ✅ pass |
+| **Backend**  | 69         | 77.81%     | 88.33%   | 77.41%    | ✅ pass |
 | **Frontend** | 81         | 40.37%     | 79.28%   | 48.42%    | ✅ pass |
 | **E2E**      | 6          | —          | —        | —         | ✅ pass (Playwright, API mock) |
 | **E2E full-stack** | 1   | —          | —        | —         | ✅ opt-in, DB thật |
-| **Total**    | 155        | —          | —        | —         | ✅ pass |
+| **Total**    | 156        | —          | —        | —         | ✅ pass |
 
 **Coverage thresholds (đã ratchet):** BE 76 / 86 / 76 / 76 · FE 38 / 78 / 46 / 38 (stmts/branches/functions/lines). `Shop`/`Header` đã có component test nên coverage global FE tăng; trang Admin vẫn chưa component test.
 
@@ -271,7 +271,7 @@ Dự án có **155 test cases** chạy thường và PASS: **68 Backend + 81 Fro
 
 | Lớp | Công cụ | Số test | File |
 |-----|---------|---------|------|
-| Unit + API (BE) | Jest + Supertest | 68 | `Plant_BE/__tests__/*.test.js` |
+| Unit + API (BE) | Jest + Supertest | 69 | `Plant_BE/__tests__/*.test.js` |
 | Unit + Component (FE) | Vitest + Testing Library | 81 | `Plant_FE/src/__tests__/*` |
 | E2E | Playwright (Chromium, API chặn route) | 6 | `Plant_FE/tests/e2e/{admin-crud,customer-checkout}.spec.js` |
 | E2E full-stack | Playwright + DB thật (opt-in) | 1 | `tests/e2e/fullstack.spec.js` |
@@ -280,7 +280,7 @@ Dự án có **155 test cases** chạy thường và PASS: **68 Backend + 81 Fro
 
 ### 🔙 Backend Tests
 
-**Test Suites (7, 68 cases):**
+**Test Suites (7, 69 cases):**
 
 - ✅ `auth.test.js` - Authentication
 - ✅ `order.test.js` - Order Management

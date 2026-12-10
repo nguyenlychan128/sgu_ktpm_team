@@ -4,7 +4,7 @@
 
 Dự án đã được thiết lập với **unit tests hoàn chỉnh** và **GitHub Actions CI/CD** tự động.
 
-### ✅ Các lớp kiểm thử đã test (155 test cases: 68 BE + 81 FE + 6 E2E + 1 opt-in)
+### ✅ Các lớp kiểm thử đã test (156 test cases: 69 BE + 81 FE + 6 E2E + 1 opt-in)
 
 | #   | Chức năng     | File              | Tests                 |
 | --- | ------------- | ----------------- | --------------------- |
@@ -48,4 +48,4 @@ Chi tiết: [CART_ARCHITECTURE.md](DoAn/SGU_KTPM/CART_ARCHITECTURE.md)
 
 ---
 
-**🎉 155 test cases PASS (68 BE + 81 FE + 6 E2E), +1 E2E full-stack opt-in. Perf đạt p95 3.5ms / 0 error; mutation 97.37%.**
+**🎉 156 test cases PASS (69 BE + 81 FE + 6 E2E), +1 E2E full-stack opt-in. Perf đạt p95 3.5ms / 0 error; mutation 97.37%.**

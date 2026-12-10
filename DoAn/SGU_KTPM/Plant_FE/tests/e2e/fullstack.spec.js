@@ -48,24 +48,46 @@ test.describe('E2E full-stack (cần backend + DB)', () => {
 
     // Lấy một sản phẩm thật từ DB.
     const listResponse = await page.request.get(
-      `${API}/product?page=1&limit=1&keyword=&categoryid=&price=`
+      `${API}/product?page=1&limit=3&keyword=&categoryid=&price=`
     );
     expect(listResponse.ok()).toBeTruthy();
     const list = await listResponse.json();
     expect(list.data.length).toBeGreaterThan(0);
-    const product = list.data[0];
+    const products = list.data;
+    const product = products[0];
+
+    // TDW-02: từ khóa không tồn tại phải trả danh sách rỗng.
+    const miss = await page.request.get(
+      `${API}/product?page=1&limit=8&keyword=${encodeURIComponent('KhongCoSanPhamNay')}&categoryid=&price=`
+    );
+    expect(miss.ok()).toBeTruthy();
+    expect((await miss.json()).data).toEqual([]);
 
     await page.goto('/');
     await page.evaluate(
-      ({ token, product }) => {
+      ({ token, products }) => {
         localStorage.setItem('customer_token', token);
+        // Nhiều item thật (id lấy từ API) để đo render giỏ hàng < 2s.
         localStorage.setItem(
           'cart',
-          JSON.stringify([{ id: product.pId, name: product.pName, price: product.pPrice, quantity: 1 }])
+          JSON.stringify(
+            products.map((p) => ({
+              id: p.pId,
+              name: p.pName,
+              price: p.pPrice,
+              quantity: 1
+            }))
+          )
         );
       },
-      { token, product }
+      { token, products }
     );
+
+    // TDW-15: render giỏ hàng nhiều item trong < 2s (đo bằng đồng hồ trình duyệt).
+    const cartStart = Date.now();
+    await page.goto('/cart');
+    await expect(page.getByText('Shopping cart')).toBeVisible();
+    expect(Date.now() - cartStart).toBeLessThan(2000);
 
     await page.goto('/checkout');
     await page.locator('.checkout-pay__cod').check();
@@ -87,6 +109,24 @@ test.describe('E2E full-stack (cần backend + DB)', () => {
     });
     expect(orders.ok()).toBeTruthy();
     const orderBody = await orders.json();
-    expect(orderBody.data.some((o) => o.CustomerName === CUSTOMER)).toBe(true);
+    const created = orderBody.data.find((o) => o.CustomerName === CUSTOMER);
+    expect(created).toBeTruthy();
+
+    // TDW-20: chi tiết đơn phải có đúng sản phẩm và giá từ DB.
+    const detail = await page.request.get(`${API}/orders/order-detail/${created.OrderID}`, {
+      headers: { Authorization: `Bearer ${token}` }
+    });
+    expect(detail.ok()).toBeTruthy();
+    const items = await detail.json();
+    expect(items.length).toBeGreaterThan(0);
+    expect(items[0].pName).toBe(product.pName);
+    expect(Number(items[0].UnitPrice)).toBe(Number(product.pPrice));
+
+    // Và UI modal hiển thị dòng tương ứng.
+    await page.goto('/order');
+    const row = page.locator('.my-order__item').filter({ hasText: CUSTOMER });
+    await expect(row).toBeVisible();
+    await row.getByRole('button', { name: 'View' }).click();
+    await expect(page.locator('.modal__overlay table')).toContainText(String(product.pPrice));
   });
 });
