@@ -1,4 +1,5 @@
 const mssql = require("mssql");
+const { clearProductCache } = require("./productModel");
 
 // Lấy số lượng tồn kho theo ProductId
 exports.getStockByProductId = async (productId) => {
@@ -31,6 +32,7 @@ exports.addInventory = async (inventory) => {
   `;
 
   await mssql.query`UPDATE Product SET isHasStock = 1 WHERE pId = ${ProductID}`;
+  clearProductCache();
 }
 
 exports.deleteInventory = async (id) => {
@@ -40,6 +42,7 @@ exports.deleteInventory = async (id) => {
   const ProductID = result.recordset[0]?.ProductID; 
   await mssql.query`DELETE FROM Inventory WHERE InventoryID=${id}`;
   await mssql.query`UPDATE Product SET isHasStock = 0 WHERE pId = ${ProductID}`;
+  clearProductCache();
 }
 
 exports.updateInventory = async (id, quantity) => {

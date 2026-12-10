@@ -20,8 +20,9 @@ app.use(express.urlencoded({ extended: true }));   // thay cho bodyParser.urlenc
 app.use(cors());
 app.use(morgan("common"));
 
-// Kết nối DB
-connectDB();
+// Kết nối DB + tự nối lại nếu pool bị service đóng idle connection
+connectDB().catch(() => {});
+app.use(connectDB.ensureDb);
 
 // Cho phép truy cập ảnh trong backend/public/uploads
 app.use("/api/uploads", express.static(path.join(process.cwd(), "public/uploads")));
