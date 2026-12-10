@@ -275,7 +275,8 @@ Dự án có **156 test cases** chạy thường và PASS: **69 Backend + 81 Fro
 | Unit + Component (FE) | Vitest + Testing Library | 81 | `Plant_FE/src/__tests__/*` |
 | E2E | Playwright (Chromium, API chặn route) | 6 | `Plant_FE/tests/e2e/{admin-crud,customer-checkout}.spec.js` |
 | E2E full-stack | Playwright + DB thật (opt-in) | 1 | `tests/e2e/fullstack.spec.js` |
-| Hiệu năng | Node perf runner (p95/p99, error rate) | `Plant_BE/perf/load-search.js`, `npm run test:perf` — **PASS**: error 0%, p95 3.5ms | — |
+| Hiệu năng | Node perf runner (p95/p99, error rate) | `npm run test:perf` — **PASS**: error 0%, p95 3.5ms | — |
+| Hiệu năng dữ liệu lớn | Seed 2000 sản phẩm + search liên tục, cache TTL=0 | `npm run test:perf:large` — **PASS**: 4645 request, error 0%, p95 2.9ms, tự cleanup | — |
 | Mutation testing | Stryker 8 (Vitest runner) | `CartContext`: **97.37%**, `npm run test:mutation` | `Plant_FE/stryker.conf.json` |
 
 ### 🔙 Backend Tests

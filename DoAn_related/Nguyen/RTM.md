@@ -21,7 +21,7 @@ Mục đích: **mỗi tiêu chí trong test design phải map được sang ít 
 | TDW-04 | Hiển thị đúng tên, hình ảnh | Component | COMP-SHOP-01 | `Plant_FE/__tests__/Shop.test.jsx` | ✅ |
 | TDW-05 | Thông báo "Không tìm thấy sản phẩm" | Component | COMP-SHOP-02 | `Plant_FE/__tests__/Shop.test.jsx` | ✅ |
 | TDW-06 | Hiệu năng: response **< 3s** | PERF | PERF-SEARCH-01 | `Plant_BE/perf/load-search.js` | ✅ sau ensureDb + cache: 456 request, error 0%, p95 3.5ms, p99 2813.8ms |
-| TDW-07 | Dữ liệu lớn: tìm kiếm liên tục không treo/lỗi | PERF + E2E | PERF-SEARCH-02 | `Plant_BE/perf/load-search.js` | 🟡 concurrency; chưa đo dữ liệu lớn thật |
+| TDW-07 | Dữ liệu lớn: tìm kiếm liên tục không treo/lỗi | PERF | PERF-SEARCH-02 | `Plant_BE/perf/large-data-search.js` | ✅ seed 2000 sản phẩm, cache TTL=0, 4645 request, error 0%, p95 2.9ms, p99 531.9ms; cleanup sạch |
 
 ## 2. Giỏ hàng
 

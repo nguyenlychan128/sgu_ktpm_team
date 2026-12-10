@@ -8,6 +8,7 @@
     "test": "jest --coverage --detectOpenHandles",
     "test:watch": "jest --watch",
     "test:perf": "node perf/load-search.js",
+    "test:perf:large": "node perf/large-data-search.js",
     "db:init": "node scripts/create-schema.js"
   },
   "author": "",
